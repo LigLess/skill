@@ -344,7 +344,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .trouble .ans{grid-template-columns:minmax(0,1fr)}
   table.sc td:first-child{width:auto;white-space:normal}
   table.sc tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
-  table.sc td{border:0;padding:2px 0}
+  table.sc td{border:0;padding:2px 0;width:auto!important}
   .acc thead{display:none}
   .acc tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
   .acc td{display:block;border:0;padding:3px 0}
@@ -420,6 +420,117 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   a{color:var(--ink);text-decoration:none}
 }
 .print-flow,.print-keys{display:none}
+/* ===== advanced ===== */
+.adv-band{background:var(--surface);padding:clamp(48px,6vw,96px) clamp(24px,4vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end}
+.adv-band h2{font-size:clamp(40px,5.2vw,84px);line-height:1.1;letter-spacing:-0.04em}
+.adv-band ol{margin:0;padding:0;list-style:none;columns:2;column-gap:32px}
+.adv-band li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-weight:600}
+.adv-band li a{color:var(--ink);text-decoration:none}
+.adv-band li a:hover{color:var(--accent)}
+.adv-band li span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.snap-stage{background:var(--surface);aspect-ratio:16/10;position:relative;overflow:hidden}
+.snap-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.snapA{animation:snapA 8s var(--ease-move) infinite}
+@keyframes snapA{0%,10%{transform:translate(60px,50px) scale(.55)}25%,90%{transform:translate(10px,10px) scale(1)}100%{transform:translate(60px,50px) scale(.55)}}
+.snapB{animation:snapB 8s var(--ease-move) infinite}
+@keyframes snapB{0%,30%{transform:translate(260px,120px) scale(.55)}45%,90%{transform:translate(330px,10px) scale(1)}100%{transform:translate(260px,120px) scale(.55)}}
+.snap-key{animation:sk 8s linear infinite;opacity:0}
+@keyframes sk{0%,12%{opacity:0}14%,24%{opacity:1}26%,100%{opacity:0}}
+.snap-key2{animation:sk2 8s linear infinite;opacity:0}
+@keyframes sk2{0%,32%{opacity:0}34%,44%{opacity:1}46%,100%{opacity:0}}
+.desk-dots{display:flex;gap:8px;margin-top:14px}
+.adv-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:start}
+.explorer{border:1px solid var(--line);background:#fff}
+.ex-bar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ex-path{flex:1.6;background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:15px}
+.ex-search{flex:1;background:#fff;border:2px solid var(--accent);padding:5px 12px;font-size:15px;font-family:ui-monospace,Consolas,monospace}
+.ex-list{width:100%;border-collapse:collapse;font-size:15px}
+.ex-list th{text-align:left;font-weight:500;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.ex-list td{padding:8px 14px;border-bottom:1px solid var(--surface)}
+.ex-list tr.hit td{background:var(--accent-soft)}
+.skills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.skills li{padding:16px 0;border-bottom:1px solid var(--line)}
+.skills b{display:block;margin-bottom:4px}
+.skills p{font-size:16px}
+.share{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-top:2px solid var(--ink)}
+.share>div{padding:22px 24px 22px 0}
+.share>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.share .role{font-size:clamp(24px,2vw,32px);font-weight:700;letter-spacing:-0.02em}
+.share .can{margin-top:10px;font-size:16px}
+.share .can span{display:block;padding:4px 0}
+.share .can s{color:#a1a1a6}
+.share .use{margin-top:12px;font-size:15px;color:var(--muted)}
+.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+.pb-form{padding:clamp(20px,2.2vw,36px);background:#fff}
+.pb-form label{display:block;font-weight:600;margin-top:16px}
+.pb-form label:first-of-type{margin-top:0}
+.pb-form small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.pb-form input,.pb-form textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);padding:10px 12px;margin-top:6px;background:#fff}
+.pb-form input:focus,.pb-form textarea:focus{border-color:var(--accent);outline:none}
+.pb-out{background:var(--surface);padding:clamp(20px,2.2vw,36px);display:flex;flex-direction:column}
+.pb-out pre{flex:1;margin:12px 0 16px;white-space:pre-wrap;word-break:keep-all;font:inherit;font-size:17px;line-height:1.75;background:#fff;padding:18px 20px;min-height:220px}
+.pb-out .seg{margin:0}
+.ai-rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
+.ai-rules div{padding:20px 22px 0 0}
+.ai-rules b{display:block;font-size:19px;margin-bottom:4px}
+.ai-rules p{font-size:16px}
+.sec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sec-grid>div{background:var(--surface);padding:24px 22px}
+.sec-grid b{display:block;font-size:19px;margin-bottom:6px}
+.sec-grid p{font-size:16px}
+.sec-grid .ex{margin-top:12px;font-size:15px;background:#fff;padding:10px 12px}
+.sec-grid .ex .bad{color:#c62828}
+.sec-grid .ex .good{color:var(--ok)}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,80px);align-items:start}
+.qcard{background:var(--surface);padding:clamp(22px,2.6vw,44px)}
+.qcount{font-size:15px;color:var(--muted)}
+.qtext{font-size:clamp(22px,2vw,30px);font-weight:700;letter-spacing:-0.02em;line-height:1.4;margin:10px 0 24px;min-height:2.8em}
+.qopts{display:grid;gap:10px}
+.qopts button{text-align:left;font:inherit;font-size:17px;background:#fff;border:1.5px solid var(--line);padding:14px 18px;cursor:pointer;transition:transform 140ms var(--ease-out),border-color 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+.qopts button:active{transform:scale(0.98)}
+@media (hover:hover) and (pointer:fine){.qopts button:hover{border-color:var(--ink)}}
+.qopts button.right{border-color:var(--ok);background:var(--ok-soft)}
+.qopts button.wrong{border-color:#c62828;background:#fdecea}
+.qopts button:disabled{cursor:default;color:var(--ink)}
+.qexp{margin-top:18px;font-size:16px;min-height:3.4em}
+.qnav{display:flex;gap:10px;margin-top:18px;align-items:center}
+.qscore{margin-left:auto;font-size:15px;color:var(--muted)}
+.qall{list-style:none;margin:0;padding:0;counter-reset:q;border-top:2px solid var(--ink)}
+.qall li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:start}
+.qall li::before{content:counter(q);font-weight:700;color:var(--muted)}
+.qall .st{font-size:14px;color:var(--muted);white-space:nowrap}
+.qall li.ok .st{color:var(--ok);font-weight:600}
+.qall li.no .st{color:#c62828;font-weight:600}
+.qall .ans{display:none}
+@media (max-width:1100px){
+  .adv-band,.adv-2col,.pb,.quiz{grid-template-columns:minmax(0,1fr)}
+  .ai-rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .adv-band ol{columns:1}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .share{grid-template-columns:minmax(0,1fr)}
+  .share>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .ai-rules,.sec-grid{grid-template-columns:minmax(0,1fr)}
+  .ex-bar{flex-wrap:wrap}.ex-path,.ex-search{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.snapA,.snapB{animation:none!important;transform:none}}
+@media print{
+  #advanced,#adv-quiz{break-before:page;padding-top:0}
+  .adv-band{padding:24px}
+  .adv-band h2{font-size:34px}
+  .adv-2col,.pb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .snapA,.snapB{animation:none!important}
+  .snapA{transform:translate(10px,10px)}.snapB{transform:translate(330px,10px)}
+  .qcard{display:none}
+  .quiz{grid-template-columns:minmax(0,1fr)}
+  .qall .ans{display:block;font-weight:600;color:var(--accent)}
+  .qall .st{display:none}
+  .sec-grid>div,.share,.skills li,.explorer{break-inside:avoid}
+  .pb-form{display:none}
+  .pb{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -438,6 +549,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#browser">인터넷</a>
       <a href="#trouble">막힐 때</a>
       <a href="#plan">실력 체크</a>
+      <a href="#advanced">한 단계 더</a>
     </nav>
     <div class="os" role="group" aria-label="운영체제 선택">
       <button type="button" data-os="win" aria-pressed="true">윈도우</button>
@@ -498,7 +610,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
     </div>
     <div class="hero-facts rv">
-      <div><b class="num">30개</b><span>꼭 알아야 할 단축키</span></div>
+      <div><b class="num">약 60개</b><span>기초부터 심화까지 단축키</span></div>
       <div><b class="num">5가지</b><span>마우스·터치패드 동작</span></div>
       <div><b class="num">20개</b><span>단계별 실력 체크</span></div>
       <div><b>PDF</b><span>오른쪽 위 버튼으로 저장·인쇄</span></div>
@@ -975,6 +1087,268 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- ADVANCED -->
+<section id="advanced">
+  <div class="wrap">
+    <div class="adv-band rv">
+      <div>
+        <h2>여기부터는<br>한 단계 더</h2>
+        <p style="margin-top:20px;font-size:19px">채팅 치고, 검색하고, 파일 여는 건 이미 하신다면 여기서부터 보세요. 같은 일을 <b>더 빨리, 더 깔끔하게, 더 안전하게</b> 하는 방법입니다. 마지막에 실전 퀴즈로 확인할 수 있습니다.</p>
+      </div>
+      <ol>
+        <li><a href="#adv-window">창 정리의 기술<span>화면 반씩 나누기, 바탕화면 여러 개</span></a></li>
+        <li><a href="#adv-explorer">파일 탐색기 고급<span>검색, 한꺼번에 이름 바꾸기, 압축</span></a></li>
+        <li><a href="#adv-browser">인터넷 창 고급<span>시크릿 창, 즐겨찾기, 기록 지우기</span></a></li>
+        <li><a href="#adv-cloud">클라우드로 공유하기<span>구글 드라이브 링크와 권한</span></a></li>
+        <li><a href="#adv-ai">AI에게 제대로 묻기<span>질문 만들기 연습기</span></a></li>
+        <li><a href="#adv-excel">엑셀 맛보기<span>합계, 필터, 날짜</span></a></li>
+        <li><a href="#adv-security">내 계정 지키기<span>2단계 인증, 수상한 링크</span></a></li>
+        <li><a href="#adv-quiz">실전 퀴즈 10문제<span>상황 보고 방법 고르기</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="adv-window">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 1 / 창 정리</span><h2>창 두 개를<br>나란히 놓고 일하기</h2></div>
+      <p>인터넷 창을 보면서 문서를 쓰거나, AI 답변을 보면서 메모장에 옮길 때 창을 계속 바꾸면 느립니다. <b>Win 키와 방향키</b>로 화면을 반씩 나누면 두 창을 동시에 볼 수 있습니다. 일이 많을 땐 바탕화면 자체를 여러 개 만들어 ‘업무용’, ‘개인용’으로 나눌 수도 있습니다.</p>
+    </div>
+    <div class="adv-2col">
+      <div class="rv">
+        <div class="snap-stage" aria-label="창 두 개가 화면 왼쪽과 오른쪽으로 나뉘는 그림">
+          <svg viewBox="0 0 640 400" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round">
+            <rect x="0" y="360" width="640" height="40" fill="#e8e8ed" stroke="none"/>
+            <rect x="300" y="372" width="16" height="16" fill="#fff"/><rect x="324" y="372" width="16" height="16" fill="#cfe3f8" stroke="#0066cc"/>
+            <g class="snapA"><rect x="0" y="0" width="300" height="340" fill="#fff"/><rect x="0" y="0" width="300" height="24" fill="#f5f5f7"/>
+              <text x="12" y="17" font-size="12" fill="#1d1d1f" stroke="none" font-family="Pretendard Variable, sans-serif">인터넷 창</text>
+              <path d="M24 60h200M24 84h240M24 108h180M24 150h240M24 174h210" stroke="#c7c7cc"/></g>
+            <g class="snapB"><rect x="0" y="0" width="300" height="340" fill="#fff"/><rect x="0" y="0" width="300" height="24" fill="#f5f5f7"/>
+              <text x="12" y="17" font-size="12" fill="#1d1d1f" stroke="none" font-family="Pretendard Variable, sans-serif">메모장</text>
+              <path d="M24 60h150M24 84h220" stroke="#0066cc"/><path d="M24 108v16" stroke="#1d1d1f"/></g>
+            <g class="snap-key"><rect x="236" y="300" width="168" height="40" fill="#1d1d1f" stroke="none"/><text x="320" y="326" font-size="16" fill="#fff" stroke="none" text-anchor="middle" font-family="Pretendard Variable, sans-serif">Win + ←</text></g>
+            <g class="snap-key2"><rect x="236" y="300" width="168" height="40" fill="#1d1d1f" stroke="none"/><text x="320" y="326" font-size="16" fill="#fff" stroke="none" text-anchor="middle" font-family="Pretendard Variable, sans-serif">Win + →</text></g>
+          </svg>
+        </div>
+        <p class="muted" style="margin-top:14px;font-size:16px">맥은 창 왼쪽 위 초록 버튼에 마우스를 잠깐 올리면 ‘화면 왼쪽/오른쪽에 배치’ 메뉴가 나옵니다.</p>
+      </div>
+      <div><div class="sc-group rv"><h3>화면 나누기와 바탕화면</h3><table class="sc"><tbody>
+<tr class="star"><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>←</kbd></span><span class="mac-only"><kbd>Win</kbd><span class="plus">+</span><kbd>←</kbd></span></td><td>왼쪽 반으로</td><td>다른 창을 고르면 오른쪽 반에 붙습니다</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>→</kbd></span><span class="mac-only"><kbd>Win</kbd><span class="plus">+</span><kbd>→</kbd></span></td><td>오른쪽 반으로</td><td>같은 방법으로 반대쪽</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>↑</kbd> / <kbd>Win</kbd><span class="plus">+</span><kbd>↓</kbd></span><span class="mac-only"><kbd>Win</kbd><span class="plus">+</span><kbd>↑</kbd> / <kbd>Win</kbd><span class="plus">+</span><kbd>↓</kbd></span></td><td>크게 / 작게</td><td>창을 화면 가득, 또는 원래대로·내리기</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>Z</kbd></span><span class="mac-only">—</span></td><td>배치 고르기</td><td>윈도우 11: 3분할, 4분할 모양을 골라 배치</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>↑</kbd></span></td><td>열린 창 한눈에</td><td>모든 창과 바탕화면 목록 보기</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="mac-only">—</span></td><td>새 바탕화면</td><td>업무용·개인용처럼 화면을 통째로 하나 더</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>←</kbd> / <kbd>Win</kbd><span class="plus">+</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>→</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>←</kbd> / <kbd>Control</kbd><span class="plus">+</span><kbd>→</kbd></span></td><td>바탕화면 오가기</td><td>만들어 둔 바탕화면 사이 이동</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>⌘</kbd><span class="plus">+</span><kbd>Q</kbd></span></td><td>화면 잠그기</td><td>자리를 비울 때. 다시 비밀번호로 열기</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>1</kbd></span><span class="mac-only">—</span></td><td>작업 표시줄 1번 앱</td><td>숫자는 작업 표시줄 왼쪽부터의 순서</td></tr>
+<tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>.</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>⌘</kbd><span class="plus">+</span><kbd>Space</kbd></span></td><td>이모지·기호 입력</td><td>특수문자(※, →, ℃)를 찾을 때</td></tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="adv-explorer">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 2 / 파일 탐색기</span><h2>파일은 찾는 게 아니라<br>검색하는 겁니다</h2></div>
+      <p>폴더를 하나하나 열어 보는 대신, 탐색기 오른쪽 위 <b>검색칸</b>을 쓰세요. 지금 열려 있는 폴더와 그 안의 모든 폴더를 한 번에 뒤집니다. 아래는 ‘내 자료’ 폴더에서 PDF만 찾은 모습입니다.</p>
+    </div>
+    <div class="adv-2col">
+      <div class="rv">
+        <div class="explorer" aria-label="파일 탐색기 검색 예시 그림">
+          <div class="ex-bar"><span class="ex-path">내 PC › 바탕화면 › 내 자료</span><span class="ex-search">*.pdf</span></div>
+          <table class="ex-list"><thead><tr><th>이름</th><th>수정한 날짜</th><th>크기</th></tr></thead><tbody>
+            <tr class="hit"><td>1203_회의자료.pdf</td><td class="num">2026-12-03</td><td class="num">1.2MB</td></tr>
+            <tr class="hit"><td>주민등록등본.pdf</td><td class="num">2026-11-20</td><td class="num">310KB</td></tr>
+            <tr class="hit"><td>교육안내문.pdf</td><td class="num">2026-11-02</td><td class="num">2.4MB</td></tr>
+            <tr class="hit"><td>계약서_스캔.pdf</td><td class="num">2026-10-15</td><td class="num">5.8MB</td></tr>
+          </tbody></table>
+        </div>
+        <table class="ext" style="margin-top:24px">
+          <thead><tr><th>검색칸에</th><th>찾아지는 것</th></tr></thead>
+          <tbody>
+            <tr><td>회의</td><td>이름에 ‘회의’가 들어간 모든 파일·폴더</td></tr>
+            <tr><td>*.pdf</td><td>PDF 파일 전부 (*는 ‘아무 글자나’라는 뜻)</td></tr>
+            <tr><td>회의 *.xlsx</td><td>이름에 ‘회의’가 있는 엑셀 파일</td></tr>
+            <tr><td>*.jpg</td><td>사진 전부. 휴대폰에서 옮긴 사진 찾을 때</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:12px;font-size:16px">찾은 뒤 위쪽 ‘수정한 날짜’ 제목을 누르면 최신순으로 정렬됩니다.</p>
+      </div>
+      <ul class="skills rv">
+        <li><b>여러 파일 이름 한 번에 바꾸기</b><p>파일을 모두 선택(Ctrl+A) → F2 → ‘제주여행’ 입력 → Enter. ‘제주여행 (1)’, ‘제주여행 (2)’…로 한꺼번에 바뀝니다.</p></li>
+        <li><b>ZIP으로 묶어 보내기</b><p>파일 여러 개 선택 → 오른쪽 클릭 → ‘ZIP 파일로 압축’. 메일에 파일 하나로 첨부할 수 있습니다.</p></li>
+        <li><b>위 폴더로 올라가기</b><p><span class="win-only">Alt+↑</span><span class="mac-only">⌘+↑</span>. 뒤로 가기는 <span class="win-only">Alt+←</span><span class="mac-only">⌘+[</span>.</p></li>
+        <li><b>파일 크기·날짜 보기</b><p>파일 선택 후 <span class="win-only">Alt+Enter</span><span class="mac-only">⌘+I</span>. 메일 첨부 용량 확인할 때.</p></li>
+        <li><b>파일 위치(경로) 복사</b><p>윈도우 11: 파일 선택 후 Ctrl+Shift+C. ‘C:\Users\…’ 같은 주소가 복사되어 다른 사람에게 위치를 알려 줄 수 있습니다.</p></li>
+        <li><b>아이콘 크게·자세히 보기</b><p>탐색기 위쪽 ‘보기’에서 ‘큰 아이콘’(사진 고를 때)과 ‘자세히’(날짜·크기 볼 때)를 바꿔 쓰세요. Ctrl+마우스 휠로도 됩니다.</p></li>
+        <li><b>자주 가는 폴더 고정</b><p>폴더에서 오른쪽 클릭 → ‘빠른 액세스에 고정’(버전에 따라 ‘즐겨찾기에 추가’). 탐색기 왼쪽에 항상 보입니다.</p></li>
+        <li><b>복사와 이동의 차이</b><p>같은 드라이브 안에서 끌면 ‘이동’, USB 같은 다른 드라이브로 끌면 ‘복사’가 됩니다. 원본이 사라졌다면 이 때문입니다.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="adv-browser">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 3 / 인터넷 창</span><h2>탭이 스무 개 열려 있다면<br>이걸 보세요</h2></div>
+      <p>크롬과 엣지는 단축키가 거의 같습니다. 탭을 빠르게 오가고, 다시 볼 페이지는 즐겨찾기에 넣고, 남의 컴퓨터에서는 기록이 남지 않게 쓰는 방법입니다.</p>
+    </div>
+    <div class="trouble-cols">
+      <div><div class="sc-group rv"><h3>탭과 페이지</h3><table class="sc"><tbody>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>Tab</kbd></span></td><td>다음 탭으로</td><td>Shift를 더하면 이전 탭</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>1</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>1</kbd></span></td><td>1번 탭으로</td><td>Ctrl+9는 맨 마지막 탭</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span>클릭</span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span>클릭</span></td><td>링크를 새 탭에</td><td>지금 페이지는 그대로 두고. 마우스 휠 클릭도 같음</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>L</kbd></span></td><td>주소창으로 바로</td><td>주소를 복사하거나 새로 칠 때</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>D</kbd></span></td><td>즐겨찾기 추가</td><td>다시 볼 페이지 저장</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>B</kbd></span></td><td>즐겨찾기 막대 켜기</td><td>주소창 아래에 즐겨찾기가 늘 보이게</td></tr>
+</tbody></table></div>
+      </div>
+      <div><div class="sc-group rv"><h3>기록과 보안</h3><table class="sc"><tbody>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>N</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>N</kbd></span></td><td>시크릿 창</td><td>닫으면 방문 기록·로그인이 남지 않음. 공용 컴퓨터에서</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>H</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Y</kbd></span></td><td>방문 기록</td><td>어제 본 그 페이지를 다시 찾을 때</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Delete</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Delete</kbd></span></td><td>인터넷 기록 지우기</td><td>사이트가 이상하게 보일 때 ‘캐시’ 삭제로 해결되기도</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Option</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>V</kbd></span></td><td>서식 없이 붙여넣기</td><td>다른 곳 글을 붙일 때 글꼴·색 빼고 글자만</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>P</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>P</kbd></span></td><td>PDF로 저장</td><td>인쇄 창에서 대상을 ‘PDF로 저장’으로 바꾸면 파일이 됨</td></tr>
+<tr><td><span class="win-only"><kbd>오른쪽 클릭</kbd></span><span class="mac-only"><kbd>오른쪽 클릭</kbd></span></td><td>번역하기</td><td>영어 사이트에서 오른쪽 클릭 → ‘한국어로 번역’</td></tr>
+</tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="adv-cloud">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 4 / 클라우드</span><h2>파일을 보내지 말고<br>링크를 보내세요</h2></div>
+      <p>구글 드라이브에 올린 파일은 <b>링크 하나</b>로 공유할 수 있습니다. 메일 용량 제한도 없고, 고친 내용이 바로 반영되며, 휴대폰에서도 열립니다. 중요한 건 링크를 받은 사람이 <b>무엇까지 할 수 있게 할지</b> 정하는 것입니다.</p>
+    </div>
+    <div class="rv">
+      <h3 style="margin-bottom:12px">공유 버튼 → 받는 사람의 권한 고르기</h3>
+      <div class="share">
+        <div><span class="role">뷰어</span><p class="can"><span>보기</span><s>의견 달기</s><s>고치기</s></p><p class="use">안내문, 완성된 자료를 나눠 줄 때. 가장 안전합니다.</p></div>
+        <div><span class="role">댓글 작성자</span><p class="can"><span>보기</span><span>의견 달기</span><s>고치기</s></p><p class="use">검토를 부탁할 때. 원본은 그대로 두고 의견만 받습니다.</p></div>
+        <div><span class="role">편집자</span><p class="can"><span>보기</span><span>의견 달기</span><span>고치기·지우기</span></p><p class="use">함께 만드는 문서. 믿을 수 있는 사람에게만.</p></div>
+      </div>
+    </div>
+    <div class="memo rv">
+      <div>
+        <h3>‘링크가 있는 모든 사용자’는 조심</h3>
+        <p style="margin-top:10px">공유 창 아래 ‘일반 액세스’를 이것으로 바꾸면, 링크를 전달받은 누구나 열 수 있습니다. 개인정보가 들어간 파일은 <b>‘제한됨’</b>으로 두고 받을 사람의 이메일을 직접 넣으세요.</p>
+      </div>
+      <ul class="tips" style="background:#fff;padding:0 22px">
+        <li><b>올리기</b><span>drive.google.com 화면에 파일을 끌어다 놓으면 끝.</span></li>
+        <li><b>공유하기</b><span>파일 오른쪽 클릭 → 공유 → 이메일 입력 또는 ‘링크 복사’.</span></li>
+        <li><b>함께 편집</b><span>구글 문서·시트는 여러 명이 동시에 고쳐도 자동 저장됩니다.</span></li>
+        <li><b>휴대폰 ↔ 컴퓨터</b><span>휴대폰 사진을 드라이브에 올리면 컴퓨터에서 바로 받을 수 있습니다. 카카오톡 ‘나와의 채팅’도 같은 용도로 편합니다.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="adv-ai">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 5 / AI 활용</span><h2>AI 답이 별로라면<br>질문을 바꿔 보세요</h2></div>
+      <p>ChatGPT 같은 AI는 질문이 구체적일수록 답이 좋아집니다. <b>누구로서, 무엇을, 어떤 조건으로, 어떤 모양으로</b> 네 가지를 넣으면 됩니다. 왼쪽 칸을 채우면 오른쪽에 질문이 만들어지고, 복사해서 그대로 쓸 수 있습니다.</p>
+    </div>
+    <div class="pb rv">
+      <div class="pb-form">
+        <label for="pbRole">누구로서 답해 줄까요<small>역할을 정해 주면 말투와 깊이가 달라집니다</small></label>
+        <input id="pbRole" value="10년 차 사무직 선배">
+        <label for="pbTask">무엇을 해 줄까요</label>
+        <input id="pbTask" value="거래처에 보낼 회의 일정 변경 안내 메일을 써 줘">
+        <label for="pbCond">조건이 있나요<small>대상, 분량, 꼭 넣을 내용, 피할 것</small></label>
+        <textarea id="pbCond" rows="3">회의는 12월 5일 오후 2시에서 12월 8일 오전 10시로 변경. 사과 한 문장 포함. 너무 길지 않게.</textarea>
+        <label for="pbForm">어떤 모양으로 받을까요</label>
+        <input id="pbForm" value="제목 1줄 + 본문 5줄 이내">
+      </div>
+      <div class="pb-out">
+        <div class="seg" role="group" aria-label="예시 고르기" id="pbSeg">
+          <button type="button" aria-pressed="true" data-ex="0">업무 메일</button>
+          <button type="button" aria-pressed="false" data-ex="1">자료 요약</button>
+          <button type="button" aria-pressed="false" data-ex="2">엑셀 도움</button>
+        </div>
+        <pre id="pbOut" aria-live="polite"></pre>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn no-print" type="button" id="pbCopy">질문 복사하기</button></div>
+      </div>
+    </div>
+    <div class="ai-rules rv">
+      <div><b>파일째로 맡기기</b><p>PDF·사진을 대화창에 끌어다 넣고 “세 줄로 요약해 줘”. 긴 문서를 읽기 전에 쓰면 좋습니다.</p></div>
+      <div><b>한 번에 끝내지 않기</b><p>답이 마음에 안 들면 “더 짧게”, “존댓말로”, “표로 바꿔 줘”처럼 이어서 고치게 하세요.</p></div>
+      <div><b>숫자와 사실은 확인</b><p>AI는 그럴듯하게 틀리기도 합니다. 날짜·금액·법·약 이름은 공식 사이트에서 한 번 더 확인하세요.</p></div>
+      <div><b>개인정보는 넣지 않기</b><p>주민번호, 계좌번호, 비밀번호, 다른 사람의 연락처는 AI 대화창에 넣지 마세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="adv-excel">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 6 / 엑셀</span><h2>엑셀은 다섯 개만<br>알아도 달라집니다</h2></div>
+      <p>표를 만들어 합계를 내고, 원하는 것만 골라 보는 것까지가 일상에서 쓰는 엑셀의 대부분입니다. 아래는 윈도우용 엑셀 기준입니다. 구글 시트는 메뉴 위치가 조금 다르지만 기능은 같습니다.</p>
+    </div>
+    <div class="adv-2col">
+      <div><div class="sc-group rv"><h3>셀 이동과 선택</h3><table class="sc"><tbody>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>→</kbd> / <kbd>Ctrl</kbd><span class="plus">+</span><kbd>↓</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>→</kbd> / <kbd>⌘</kbd><span class="plus">+</span><kbd>↓</kbd></span></td><td>표 끝으로 점프</td><td>1000줄짜리 표도 한 번에 맨 끝으로</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>↓</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>↓</kbd></span></td><td>끝까지 선택</td><td>한 줄(열)을 데이터 끝까지 한 번에 선택</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Space</kbd> / <kbd>Shift</kbd><span class="plus">+</span><kbd>Space</kbd></span><span class="mac-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Space</kbd> / <kbd>Shift</kbd><span class="plus">+</span><kbd>Space</kbd></span></td><td>열 전체 / 행 전체</td><td>안 되면 영어 입력 상태로 바꾼 뒤 다시</td></tr>
+<tr><td><span class="win-only"><kbd>F2</kbd></span><span class="mac-only"><kbd>F2</kbd></span></td><td>셀 고치기</td><td>셀 내용을 지우지 않고 그 자리에서 수정</td></tr>
+</tbody></table></div>
+      </div>
+      <div><div class="sc-group rv"><h3>자주 쓰는 기능</h3><table class="sc"><tbody>
+<tr class="star"><td><span class="win-only"><kbd>Alt</kbd><span class="plus">+</span><kbd>=</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></td><td>자동 합계</td><td>숫자 아래 빈칸에서 누르면 SUM이 자동으로</td></tr>
+<tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>L</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></td><td>필터 켜기</td><td>제목 줄에 ▼ 생김. 원하는 것만 골라 보기</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>;</kbd></span><span class="mac-only"><kbd>Control</kbd><span class="plus">+</span><kbd>;</kbd></span></td><td>오늘 날짜 넣기</td><td>날짜 칸을 빠르게 채울 때</td></tr>
+<tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>1</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>1</kbd></span></td><td>셀 서식</td><td>숫자에 쉼표, 날짜 모양, 소수점 자리 정하기</td></tr>
+<tr><td><span class="win-only">(보기 탭 → 틀 고정)</span><span class="mac-only">(보기 탭 → 틀 고정)</span></td><td>제목 줄 고정</td><td>아래로 내려도 맨 윗줄 제목이 계속 보이게</td></tr>
+<tr><td><span class="win-only">(셀 오른쪽 아래 점 끌기)</span><span class="mac-only">(셀 오른쪽 아래 점 끌기)</span></td><td>자동 채우기</td><td>1, 2, 3… / 월, 화, 수… 를 끌어서 채우기</td></tr>
+</tbody></table><p class="muted" style="margin-top:12px;font-size:16px">맥 엑셀은 단축키가 조금 다를 수 있습니다. 메뉴에서 같은 이름의 기능을 찾으면 됩니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="adv-security">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 7 / 보안</span><h2>계정을 잃으면<br>다 잃습니다</h2></div>
+      <p>컴퓨터를 잘 쓰게 될수록 계정에 많은 것이 쌓입니다. 아래 여섯 가지는 한 번만 해 두면 되는 것과, 습관으로 들이면 되는 것입니다.</p>
+    </div>
+    <div class="sec-grid rv">
+      <div><b>2단계 인증 켜기</b><p>비밀번호가 새도 내 휴대폰 확인 없이는 로그인이 안 됩니다. 구글·네이버·카카오 계정 설정의 ‘보안’에서 켭니다.</p></div>
+      <div><b>링크 주소 먼저 보기</b><p>문자·메일 속 링크는 누르기 전에 주소를 확인하세요. 비슷하지만 다른 주소가 가장 흔한 속임수입니다.</p><p class="ex"><span class="good">naver.com</span> / <span class="bad">naver-login.co</span> / <span class="bad">nav3r.com</span></p></div>
+      <div><b>비밀번호 돌려쓰지 않기</b><p>한 사이트가 털리면 같은 비밀번호를 쓴 모든 계정이 위험해집니다. 외우기 어렵다면 크롬·엣지의 비밀번호 저장 기능을 쓰세요.</p></div>
+      <div><b>공용 컴퓨터에서는</b><p>시크릿 창으로 쓰고, 다 쓰면 로그아웃하고 창을 닫습니다. ‘로그인 상태 유지’는 체크하지 마세요.</p></div>
+      <div><b>모르는 파일은 열지 않기</b><p>.exe, .bat, .scr로 끝나는 파일은 실행 파일입니다. 모르는 사람이 보낸 거라면 절대 열지 마세요. 압축 파일 안에 숨어 오기도 합니다.</p></div>
+      <div><b>업데이트 미루지 않기</b><p>윈도우·크롬 업데이트에는 보안 구멍을 막는 내용이 들어 있습니다. ‘다시 시작하여 업데이트’가 보이면 일이 끝난 뒤 바로 하세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="adv-quiz">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">심화 / 실전 퀴즈</span><h2>이럴 땐<br>어떻게 하시겠어요?</h2></div>
+      <p>실제로 자주 만나는 상황 10가지입니다. 고르면 바로 정답과 이유가 나옵니다. 7개 이상 맞히면 사무실에서도 충분히 빠른 편입니다.</p>
+    </div>
+    <div class="quiz">
+      <div class="qcard rv" id="qcard">
+        <div class="qcount" id="qcount"></div>
+        <div class="qtext" id="qtext"></div>
+        <div class="qopts" id="qopts"></div>
+        <p class="qexp" id="qexp" aria-live="polite"></p>
+        <div class="qnav"><button class="btn" type="button" id="qnext">다음 문제</button><button class="btn ghost" type="button" id="qreset">처음부터</button><span class="qscore num" id="qscore"></span></div>
+      </div>
+      <ol class="qall rv" id="qall"></ol>
+    </div>
+  </div>
+</section>
+
 <!-- SHEET -->
 <section id="sheet">
   <div class="wrap">
@@ -1173,6 +1547,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   function upd(){const n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);$('#planBar').style.transform='scaleX('+p/100+')';$('#planPct').textContent=p+'%'}
   boxes.forEach(b=>{b.checked=!!saved[b.dataset.id];b.addEventListener('change',()=>{saved[b.dataset.id]=b.checked;store.set('pcb-plan',saved);upd()})});upd();
   $('#planReset').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false;saved[b.dataset.id]=false});store.set('pcb-plan',saved);upd()});
+  /* prompt builder */
+  const pbEx=[
+    ['10년 차 사무직 선배','거래처에 보낼 회의 일정 변경 안내 메일을 써 줘','회의는 12월 5일 오후 2시에서 12월 8일 오전 10시로 변경. 사과 한 문장 포함. 너무 길지 않게.','제목 1줄 + 본문 5줄 이내'],
+    ['바쁜 사람을 위해 핵심만 짚어 주는 비서','첨부한 PDF 안내문을 요약해 줘','내가 해야 할 일과 마감 날짜를 꼭 넣고, 어려운 용어는 쉬운 말로 바꿔서.','할 일 목록 3~5개 + 마감일 표'],
+    ['엑셀을 처음 배우는 사람을 가르치는 강사','A열에 이름, B열에 금액이 있을 때 이름별 합계를 내는 방법을 알려 줘','함수 이름과 어디를 클릭하는지 순서대로. 전문 용어는 최대한 빼고.','번호 매긴 단계별 설명 + 마지막에 함수 예시 한 줄']
+  ];
+  const pf=['pbRole','pbTask','pbCond','pbForm'].map(id=>document.getElementById(id)), pbOut=$('#pbOut');
+  function pbRender(){const [r,t,c,f]=pf.map(x=>x.value.trim());let q='';if(r)q+='너는 '+r+'야.\n';if(t)q+=t+'.\n';if(c)q+='\n조건:\n'+c.split(/\n|(?<=\.)\s+/).filter(Boolean).map(x=>'- '+x.replace(/\.$/,'')).join('\n')+'\n';if(f)q+='\n답 형식: '+f;pbOut.textContent=q.replace(/\.\./g,'.')}
+  pf.forEach(x=>x.addEventListener('input',pbRender));
+  $$('#pbSeg button').forEach(b=>b.addEventListener('click',()=>{const e=pbEx[+b.dataset.ex];pf.forEach((x,i)=>x.value=e[i]);$$('#pbSeg button').forEach(y=>y.setAttribute('aria-pressed',y===b));pbRender()}));
+  pbRender();
+  $('#pbCopy').addEventListener('click',()=>{const t=pbOut.textContent;const ok=()=>toast('질문을 복사했습니다. AI 대화창에 붙여넣으세요');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,()=>{fallback()})}else fallback();
+    function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('복사가 안 되면 글을 끌어 선택한 뒤 Ctrl+C')}ta.remove()}});
+
+  /* quiz */
+  const Q=[
+    ['인터넷 창을 보면서 메모장에 정리하고 싶다. 두 창을 반씩 나란히 놓으려면?',['창 크기를 마우스로 하나하나 맞춘다','Win+← 로 한 창을 왼쪽에 붙이고, 나머지 창을 고른다','Alt+Tab을 계속 누르며 오간다'],1,'Win+←(또는 →)로 붙이면 반대쪽에 놓을 창을 고르라는 화면이 바로 나옵니다.'],
+    ['보던 페이지를 실수로 닫았다.',['방문 기록에서 하나하나 찾는다','Ctrl+Shift+T','Ctrl+T'],1,'Ctrl+Shift+T는 방금 닫은 탭을 그대로 되살립니다. 여러 번 누르면 더 이전 것도 돌아옵니다. Ctrl+T는 빈 새 탭입니다.'],
+    ['휴대폰에서 옮긴 사진 30장의 이름을 ‘제주여행’으로 한꺼번에 바꾸려면?',['하나씩 F2로 바꾼다','모두 선택(Ctrl+A) 후 F2, 이름 입력 후 Enter','폴더 이름만 바꾼다'],1,'여러 개를 선택한 채 F2로 이름을 바꾸면 ‘제주여행 (1)’, ‘(2)’…처럼 번호가 자동으로 붙습니다.'],
+    ['웹페이지 글을 복사해 메일에 붙였더니 글꼴과 색이 엉망이다.',['Ctrl+Shift+V로 글자만 붙여넣는다','글꼴을 하나씩 다시 바꾼다','캡처해서 그림으로 붙인다'],0,'Ctrl+Shift+V는 서식 없이 글자만 붙여넣습니다. 크롬·엣지와 구글 문서, 대부분의 메일 쓰기 화면에서 됩니다.'],
+    ['도서관 공용 컴퓨터로 내 메일에 잠깐 로그인해야 한다.',['그냥 로그인하고 창을 닫는다','‘로그인 상태 유지’를 켜 둔다','시크릿 창(Ctrl+Shift+N)에서 로그인하고, 끝나면 로그아웃 후 창을 닫는다'],2,'시크릿 창은 닫는 순간 기록과 로그인 정보가 사라집니다. 그래도 로그아웃까지 하는 것이 가장 안전합니다.'],
+    ['잠깐 자리를 비운다. 다른 사람이 내 화면을 못 보게 하려면?',['Win+D로 바탕화면을 띄운다','Win+L로 화면을 잠근다','모니터 전원을 끈다'],1,'Win+L은 화면을 잠가서 비밀번호 없이는 못 엽니다. Win+D는 창만 숨길 뿐 누구나 다시 열 수 있습니다.'],
+    ['구글 드라이브의 안내문을 여러 사람에게 보여 주되, 아무도 내용을 고치지 못하게 하려면?',['편집자로 공유','뷰어로 공유','파일을 메일로 30번 보낸다'],1,'뷰어는 보기만 가능합니다. 의견만 받고 싶다면 댓글 작성자를 고르면 됩니다.'],
+    ['엑셀에서 금액 열의 합계를 빠르게 내려면?',['계산기로 더한다','숫자 아래 빈칸을 클릭하고 Alt+=','숫자를 모두 복사해서 메모장에 붙인다'],1,'Alt+=는 자동 합계입니다. 위쪽 숫자 범위를 알아서 잡아 SUM 함수를 넣어 줍니다.'],
+    ['“고객님 택배 주소 오류, 확인 바랍니다 → http://cj-de1ivery.co” 문자를 받았다.',['링크를 눌러 주소를 고친다','주소 철자가 이상하므로 누르지 않고, 택배사 공식 앱이나 사이트에서 직접 확인한다','답장으로 내 주소를 보낸다'],1,'delivery의 l이 숫자 1로 바뀐 가짜 주소입니다. 문자 속 링크 대신 공식 앱이나 사이트에 직접 들어가서 확인하세요.'],
+    ['AI에게 메일을 써 달라고 했더니 너무 길고 딱딱하다.',['처음부터 새 대화를 다시 시작한다','같은 대화에서 “3줄로 줄이고 조금 더 부드럽게”라고 이어서 요청한다','AI는 원래 그러니 직접 다시 쓴다'],1,'AI는 앞의 대화를 기억합니다. 마음에 안 드는 부분만 이어서 고쳐 달라고 하면 가장 빠릅니다.']
+  ];
+  let qi=0, qans=Array(Q.length).fill(null);
+  const qall=$('#qall');
+  qall.innerHTML=Q.map((q,i)=>'<li data-i="'+i+'"><span>'+q[0]+'<span class="ans">정답: '+q[1][q[2]]+'</span></span><span class="st">아직</span></li>').join('');
+  function qRender(){const q=Q[qi];$('#qcount').textContent=(qi+1)+' / '+Q.length;$('#qtext').textContent=q[0];
+    const box=$('#qopts');box.innerHTML='';q[1].forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.addEventListener('click',()=>pick(k));box.appendChild(b)});
+    $('#qexp').textContent='';if(qans[qi]!==null)show(qans[qi]);$('#qnext').textContent=qi===Q.length-1?'결과 보기':'다음 문제';score()}
+  function pick(k){if(qans[qi]!==null)return;qans[qi]=k;show(k);const li=qall.children[qi];const ok=k===Q[qi][2];li.className=ok?'ok':'no';li.querySelector('.st').textContent=ok?'맞음':'틀림';score()}
+  function show(k){const q=Q[qi];[...$('#qopts').children].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('right');else if(i===k)b.classList.add('wrong')});$('#qexp').innerHTML='<b style="color:'+(k===q[2]?'var(--ok)':'#c62828')+'">'+(k===q[2]?'정답입니다.':'아쉬워요.')+'</b> '+q[3]}
+  function score(){const done=qans.filter(x=>x!==null).length,ok=qans.filter((x,i)=>x===Q[i][2]).length;$('#qscore').textContent=done?ok+' / '+done+' 맞힘':''}
+  $('#qnext').addEventListener('click',()=>{if(qi<Q.length-1){qi++;qRender()}else{const ok=qans.filter((x,i)=>x===Q[i][2]).length;toast(Q.length+'문제 중 '+ok+'문제 맞혔습니다')}});
+  $('#qreset').addEventListener('click',()=>{qi=0;qans=Array(Q.length).fill(null);[...qall.children].forEach(li=>{li.className='';li.querySelector('.st').textContent='아직'});qRender()});
+  qall.addEventListener('click',e=>{const li=e.target.closest('li');if(li){qi=+li.dataset.i;qRender()}});
+  qRender();
 })();
 </script>
 </body>
