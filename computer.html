@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>컴퓨터 활용 기초 연습 · 코리아AI아카데미 부산점</title>
+<meta name="description" content="컴퓨터가 처음인 분을 위한 컴퓨터 활용 기초 — 노트북·마우스·키보드·단축키·파일 정리·인터넷 연습 자료">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f5f5f7; --surface-2:#e8e8ed; --ink:#1d1d1f; --muted:#6e6e73; --line:#d2d2d7;
+  --accent:#0066cc; --accent-ink:#ffffff; --accent-soft:#e8f1fb; --ok:#1a7f37; --ok-soft:#e9f6ec; --warn:#b25000;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-move:cubic-bezier(0.77,0,0.175,1);
+  --pad:clamp(20px,3.2vw,64px); --wrap:1680px;
+  --fs-hero:clamp(36px,5.6vw,96px); --fs-h2:clamp(32px,3.8vw,60px); --fs-h3:22px; --fs-body:18px; --fs-small:15px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:var(--fs-body);line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+::selection{background:#cfe3f8;color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:var(--fs-h2);line-height:1.18;letter-spacing:-0.03em}
+h3{font-size:var(--fs-h3);line-height:1.4;letter-spacing:-0.01em}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - var(--pad)*2);margin-inline:auto}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+.nav{display:flex;gap:22px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--ink);text-decoration:none;font-size:var(--fs-small);white-space:nowrap}
+.nav a:hover{color:var(--accent)}
+.os{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.os button{border:0;background:transparent;font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;cursor:pointer;color:var(--muted);transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out)}
+.os button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:16px;font-weight:600;padding:11px 22px;cursor:pointer;text-decoration:none;transition:transform 160ms var(--ease-out),background-color 180ms var(--ease-out);flex:none}
+.btn:active{transform:scale(0.97)}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#0058b0}.btn.ghost:hover{background:var(--surface-2)}}
+
+/* sections */
+section{padding:clamp(80px,10vw,170px) 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,80px);align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.head p{font-size:19px;color:var(--ink)}
+.head .idx{display:block;font-size:var(--fs-small);color:var(--muted);margin-bottom:14px;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding-top:clamp(48px,7vw,110px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:center}
+.hero h1{font-size:var(--fs-hero);line-height:1.1;letter-spacing:-0.04em}
+.hero .lead{font-size:clamp(19px,1.5vw,23px);margin-top:28px;max-width:34em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,96px);border-top:1px solid var(--ink)}
+.hero-facts div{padding:20px 20px 0 0}
+.hero-facts b{display:block;font-size:clamp(28px,2.6vw,42px);letter-spacing:-0.03em;line-height:1.2}
+.hero-facts span{font-size:var(--fs-small);color:var(--muted)}
+.stage{background:var(--surface);aspect-ratio:5/4;position:relative;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.cursor{animation:cur 7s var(--ease-move) infinite}
+@keyframes cur{0%,8%{transform:translate(430px,330px)}28%,40%{transform:translate(168px,176px)}58%,70%{transform:translate(330px,250px)}88%,100%{transform:translate(430px,330px)}}
+.ripple{transform-origin:168px 176px;animation:rip 7s var(--ease-out) infinite;opacity:0}
+@keyframes rip{0%,30%{opacity:0;transform:scale(.6)}33%{opacity:.5;transform:scale(1)}40%,100%{opacity:0;transform:scale(1.8)}}
+.ripple2{transform-origin:330px 250px;animation:rip2 7s var(--ease-out) infinite;opacity:0}
+@keyframes rip2{0%,60%{opacity:0;transform:scale(.6)}63%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.8)}}
+.win-open{animation:wo 7s var(--ease-out) infinite;transform-origin:300px 220px}
+@keyframes wo{0%,36%{opacity:0;transform:scale(.95)}42%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.95)}}
+.file-hl{animation:fh 7s linear infinite}
+@keyframes fh{0%,62%{fill:#fff}64%,86%{fill:#cfe3f8}88%,100%{fill:#fff}}
+
+/* pipeline */
+.flow{background:var(--surface);padding:clamp(28px,3vw,52px)}
+.flow-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.flow-track{position:absolute;left:10%;right:10%;top:52px;height:2px;background:var(--line)}
+.flow-fill{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform 900ms var(--ease-move)}
+.flow-steps li{position:relative;text-align:center;padding:0 10px}
+.flow-steps button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.flow-steps button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.node{width:104px;height:104px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;transition:border-color 300ms var(--ease-out),transform 300ms var(--ease-out),background-color 300ms var(--ease-out)}
+.node svg{width:48px;height:48px;stroke:var(--ink);transition:stroke 300ms var(--ease-out)}
+.flow-steps li.on .node{border-color:var(--accent);transform:scale(1.06)}
+.flow-steps li.on .node svg{stroke:var(--accent)}
+.flow-steps li.done .node{border-color:var(--accent)}
+.flow-steps button>div{display:flex;flex-direction:column}
+.flow-steps .tool{font-weight:700;font-size:20px}
+.flow-steps .out{font-size:var(--fs-small);color:var(--muted)}
+.flow-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,3vw,56px);margin-top:44px;background:#fff;padding:clamp(22px,2.4vw,40px);min-height:190px}
+.flow-detail h3{font-size:28px;letter-spacing:-0.02em}
+.flow-detail .file{display:inline-block;margin-top:12px;font-family:ui-monospace,Consolas,monospace;font-size:16px;background:var(--surface);padding:4px 10px}
+.flow-detail ul{margin:0;padding-left:1.2em}
+.flow-detail li{margin:4px 0}
+.fd-anim{animation:fd 380ms var(--ease-out)}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* laptop / touchpad */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,80px);align-items:start}
+.pad-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pad-fig{background:var(--surface);padding:22px}
+.pad-fig svg{width:100%;height:auto;display:block;margin-bottom:14px}
+.pad-fig b{display:block;font-size:19px}
+.pad-fig span{font-size:16px;color:var(--muted)}
+.pad-fig .f1{animation:tap 2.4s var(--ease-out) infinite}
+@keyframes tap{0%,30%{opacity:.25}40%{opacity:1}55%,100%{opacity:.25}}
+.pad-fig .f2{animation:sc 2.4s var(--ease-move) infinite}
+@keyframes sc{0%,15%{transform:translateY(14px)}60%,100%{transform:translateY(-14px)}}
+.pad-fig .f4{animation:zm 2.4s var(--ease-move) infinite}
+@keyframes zm{0%,20%{transform:translateX(0)}60%,100%{transform:translateX(-12px)}}
+.pad-fig .f5{animation:zm2 2.4s var(--ease-move) infinite}
+@keyframes zm2{0%,20%{transform:translateX(0)}60%,100%{transform:translateX(12px)}}
+.tips{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tips li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tips b{font-weight:700}
+
+/* mouse practice */
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
+.lab-area{position:relative;min-height:470px;background:var(--surface);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.lab-side{padding:clamp(22px,2.4vw,40px);background:#fff}
+.missions{list-style:none;margin:16px 0 0;padding:0;counter-reset:m}
+.missions li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line);counter-increment:m}
+.missions li::before{content:counter(m);width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--muted);transition:background-color 220ms var(--ease-out),color 220ms var(--ease-out),border-color 220ms var(--ease-out)}
+.missions li.done::before{content:"";background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;border-color:var(--ok)}
+.missions li.done span{color:var(--muted)}
+.missions small{display:block;color:var(--muted);font-size:15px}
+.target{position:absolute;width:64px;height:64px;border-radius:50%;background:var(--accent);border:0;cursor:pointer;transition:left 260ms var(--ease-move),top 260ms var(--ease-move),transform 140ms var(--ease-out);color:#fff;font:inherit;font-weight:700}
+.target:active{transform:scale(0.9)}
+.lab-folder{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;width:110px;cursor:default;font-size:15px;text-align:center;padding:8px;border:2px solid transparent}
+.lab-folder.sel{background:#dbe9f8;border-color:#9cc3ec}
+.lab-folder.hover{background:#cfe3f8;border-color:var(--accent)}
+.lab-folder svg{width:64px;height:54px}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:8px 12px;font-size:15px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.chip.dragging{cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.16);z-index:5}
+.chip svg{width:20px;height:20px}
+.ctx{position:absolute;background:#fff;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.14);padding:6px;min-width:180px;z-index:6;opacity:0;transform:scale(.96);transform-origin:top left;pointer-events:none;transition:opacity 150ms var(--ease-out),transform 150ms var(--ease-out)}
+.ctx.show{opacity:1;transform:scale(1);pointer-events:auto}
+.ctx button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:15px;padding:8px 12px;cursor:pointer}
+.ctx button:hover,.ctx button:focus-visible{background:var(--accent-soft)}
+.ctx hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.opened{position:absolute;background:#fff;border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.14);width:250px;z-index:4;opacity:0;transform:scale(.95);pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+.opened.show{opacity:1;transform:none;pointer-events:auto}
+.opened .bar{display:flex;justify-content:space-between;align-items:center;background:var(--surface);padding:6px 10px;font-size:14px}
+.opened .bar button{border:0;background:none;font:inherit;cursor:pointer;padding:2px 8px}
+.opened .body{padding:12px;font-size:14px;color:var(--muted)}
+.scrollbox{position:absolute;right:20px;bottom:20px;width:200px;height:120px;overflow-y:auto;background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:14px;touch-action:pan-y}
+.lab-msg{position:absolute;left:20px;top:16px;font-size:15px;color:var(--muted)}
+#target{left:60%;top:30%}#folderA{left:6%;top:24%}#folderB{left:6%;top:58%}#folderC{left:32%;top:58%}#chip{left:38%;top:30%}
+@media (max-width:720px){#target{left:72%;top:12%}#folderA{left:4%;top:12%}#chip{left:4%;top:40%}#folderB{left:4%;top:60%}#folderC{left:38%;top:60%}.scrollbox{width:150px;height:96px;right:12px;bottom:12px}.lab-area{min-height:560px!important}.opened{left:4%!important;width:240px}}
+.rename-input{width:100px;font:inherit;font-size:14px;border:1px solid var(--accent);padding:2px 4px;text-align:center}
+.reset{margin-top:20px}
+
+/* keyboard */
+.kb-wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:start}
+.kb-scroll{overflow-x:auto;background:var(--surface);padding:clamp(14px,1.6vw,26px)}
+.kb{min-width:760px;display:flex;flex-direction:column;gap:6px}
+.kb .row{display:flex;gap:6px}
+.key{flex:1 1 0;min-width:0;height:48px;border:1px solid #c7c7cc;background:#fff;font:inherit;font-size:13px;line-height:1.15;color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding:2px;transition:background-color 160ms var(--ease-out),transform 120ms var(--ease-out),color 160ms var(--ease-out)}
+.key.small{height:34px;font-size:12px}
+.key.imp{font-weight:700;border-color:var(--ink)}
+.key.lit{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(1px)}
+.key.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.w15{flex-grow:1.5}.w175{flex-grow:1.75}.w2{flex-grow:2}.w225{flex-grow:2.25}.w275{flex-grow:2.75}.w6{flex-grow:5.5}
+.kb-info{background:#fff;border-top:2px solid var(--ink);padding-top:20px;min-height:260px}
+.kb-info .k{font-size:clamp(34px,3vw,48px);font-weight:700;letter-spacing:-0.03em;line-height:1.15}
+.kb-info p{margin-top:12px}
+.kb-info .where{margin-top:14px;font-size:16px;color:var(--muted)}
+.kb-hint{margin-top:16px;font-size:16px;color:var(--muted)}
+
+/* typing */
+.typing{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:start}
+.target-text{font-size:clamp(22px,2vw,30px);letter-spacing:-0.01em;line-height:1.5;background:var(--surface);padding:22px 24px}
+.target-text span.ok{color:var(--ok)}
+.target-text span.bad{color:#c62828;text-decoration:underline}
+.target-text span.cur{box-shadow:inset 0 -3px 0 var(--accent)}
+.type-in{width:100%;font:inherit;font-size:22px;padding:16px 18px;border:2px solid var(--line);margin-top:12px;background:#fff}
+.type-in:focus{border-color:var(--accent);outline:none}
+.type-state{margin-top:10px;font-size:16px;color:var(--muted)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{border:1px solid var(--line);background:#fff;font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background-color 160ms var(--ease-out)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* shortcuts */
+kbd{font-family:inherit;font-size:.92em;font-weight:600;display:inline-block;min-width:1.9em;text-align:center;padding:1px 8px;border:1px solid #c7c7cc;border-bottom-width:2px;background:#fff;line-height:1.5;white-space:nowrap}
+.plus{color:var(--muted);margin:0 3px;font-weight:400}
+.mac-only{display:none}
+body.mac .win-only{display:none}
+body.mac .mac-only{display:inline}
+.sc-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,3.5vw,72px);align-items:start}
+.sc-group+.sc-group{margin-top:44px}
+.sc-group h3{padding-bottom:10px;border-bottom:2px solid var(--ink)}
+table.sc{width:100%;border-collapse:collapse}
+table.sc td{padding:13px 10px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.sc td:first-child{width:34%;white-space:nowrap}
+table.sc td:nth-child(2){width:24%}
+table.sc td:nth-child(2){font-weight:600}
+table.sc td:nth-child(3){color:var(--muted);font-size:16px}
+table.sc tr.star td:nth-child(2)::after{content:"  필수";font-size:13px;font-weight:600;color:var(--accent)}
+.tester{position:sticky;top:88px;background:var(--surface);padding:clamp(22px,2.2vw,36px)}
+.tester textarea{width:100%;min-height:150px;font:inherit;font-size:17px;line-height:1.6;border:2px solid var(--line);padding:14px;resize:vertical;background:#fff}
+.tester textarea:focus{border-color:var(--accent);outline:none}
+.pressed{display:flex;align-items:center;gap:6px;min-height:44px;margin:14px 0 4px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:16px;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out);z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* files */
+.files-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,80px);align-items:start}
+.tree{background:var(--surface);padding:clamp(22px,2.4vw,40px);font-size:17px}
+.tree ul{list-style:none;margin:0;padding-left:26px;position:relative}
+.tree>ul{padding-left:0}
+.tree li{position:relative;padding:5px 0}
+.tree ul ul li::before{content:"";position:absolute;left:-18px;top:0;bottom:0;border-left:1px solid #b9b9bf}
+.tree ul ul li:last-child::before{bottom:calc(100% - 20px)}
+.tree ul ul li::after{content:"";position:absolute;left:-18px;top:20px;width:12px;border-top:1px solid #b9b9bf}
+.tree .n{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.tree .n svg{width:20px;height:18px;flex:none}
+.tree .d{display:block;color:var(--muted);font-size:15px;font-weight:400;padding-left:28px}
+.tree li.grow{opacity:1;transform:none;transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
+.js .tree li.grow{opacity:0;transform:translateX(-10px)}
+.js .tree.in li.grow{opacity:1;transform:none}
+.ext{width:100%;border-collapse:collapse;margin-top:8px}
+.ext th{text-align:left;font-size:var(--fs-small);color:var(--muted);font-weight:500;padding:0 10px 8px 0;border-bottom:2px solid var(--ink)}
+.ext td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ext td:first-child{font-family:ui-monospace,Consolas,monospace;font-weight:700;white-space:nowrap;width:90px}
+.rules{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.rules div{padding:20px 22px 0 0}
+.rules b{display:block;font-size:19px;margin-bottom:4px}
+
+/* browser */
+.browser{border:1px solid var(--line);background:#fff}
+.b-tabs{display:flex;gap:2px;background:var(--surface);padding:8px 8px 0}
+.b-tab{background:var(--surface-2);padding:8px 16px;font-size:14px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b-tab.on{background:#fff}
+.b-tab.new{background:transparent;color:var(--muted)}
+.b-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.b-bar .arrows{display:flex;gap:10px;color:var(--muted)}
+.b-bar .arrows svg{width:20px;height:20px}
+.b-url{flex:1;background:var(--surface);padding:8px 14px;border-radius:999px;font-size:15px;position:relative}
+.b-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.b-part{padding:20px;border-right:1px solid var(--line)}
+.b-part:last-child{border-right:0}
+.b-part b{display:block;margin-bottom:6px}
+.b-part p{font-size:16px}
+.callout{position:absolute;top:-34px;left:14px;font-size:13px;background:var(--accent);color:#fff;padding:2px 10px;white-space:nowrap}
+
+/* accounts */
+.acc{width:100%;border-collapse:collapse}
+.acc th{text-align:left;font-size:var(--fs-small);color:var(--muted);font-weight:500;padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.acc td{padding:18px 14px 18px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.acc td:first-child{font-weight:700;font-size:20px;white-space:nowrap}
+.acc .tag{display:inline-block;font-size:14px;padding:1px 10px;background:var(--surface);margin:2px 4px 2px 0}
+.memo{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,3vw,56px);background:var(--surface);padding:clamp(22px,2.4vw,40px)}
+.memo-lines{background:#fff;padding:18px 22px}
+.memo-lines div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--line);padding:12px 0;font-size:16px}
+.memo-lines div span:last-child{border-bottom:0}
+
+/* trouble */
+.trouble{border-top:2px solid var(--ink)}
+.trouble details{border-bottom:1px solid var(--line)}
+.trouble summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center;gap:16px;padding:22px 0;font-size:clamp(19px,1.5vw,23px);font-weight:600}
+.trouble summary::-webkit-details-marker{display:none}
+.trouble summary svg{width:24px;height:24px;transition:transform 220ms var(--ease-out)}
+.trouble details[open] summary svg{transform:rotate(45deg)}
+.trouble .ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,56px);padding:0 0 26px}
+.trouble .ans p+p{margin-top:8px}
+.trouble .fix{background:var(--surface);padding:16px 20px}
+.trouble-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,80px)}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.week{background:var(--surface);padding:24px 22px}
+.week h3{margin-bottom:4px}
+.week .goal{font-size:16px;color:var(--muted);margin-bottom:12px}
+.week label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--surface-2);font-size:16px;cursor:pointer;line-height:1.55}
+.week input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.week label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:#a1a1a6}
+.progress{display:flex;align-items:center;gap:20px;margin-bottom:28px}
+.bar{flex:1;height:8px;background:var(--surface-2);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform 500ms var(--ease-out)}
+.progress b{font-size:28px;letter-spacing:-0.02em;min-width:5ch;text-align:right}
+
+/* sheet */
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.sheet>div{padding:22px 24px 22px 0}
+.sheet>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.sheet h3{font-size:18px;margin-bottom:8px}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 14px;font-size:16px}
+.sheet dt{white-space:nowrap}
+.sheet dd{margin:0}
+
+footer{margin-top:clamp(90px,10vw,170px);padding:40px 0 60px;border-top:1px solid var(--line);font-size:var(--fs-small);color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+.js .rv.in{opacity:1;transform:none}
+.print-only{display:none}
+
+/* responsive */
+@media (max-width:1100px){
+  .hero-grid,.head,.split,.lab,.kb-wrap,.typing,.sc-layout,.files-grid,.memo,.trouble-cols,.flow-detail{grid-template-columns:minmax(0,1fr)}
+  .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .sheet>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .tester{position:static}
+  .b-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-part:nth-child(2){border-right:0}
+  .b-part:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:720px){
+  :root{--fs-body:17px}
+  .nav{display:none}
+  .topbar .wrap{gap:10px}
+  .brand{font-size:15px;flex:1}
+  .os button{padding:5px 10px}
+  .topbar .btn{padding:9px 16px;font-size:15px}
+  .hero-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-facts div{padding-bottom:16px}
+  .flow-steps{grid-template-columns:minmax(0,1fr);gap:10px}
+  .flow-track{display:none}
+  .flow-steps li{text-align:left;padding:0}
+  .flow-steps button{flex-direction:row;gap:16px;align-items:center}
+  .flow-steps button>div{display:flex;flex-direction:column}
+  .node{width:64px;height:64px;flex:none}
+  .node svg{width:30px;height:30px}
+  .pad-figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .pad-fig{padding:14px}
+  .tips li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lab-area{min-height:520px}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .plan{grid-template-columns:minmax(0,1fr)}
+  .b-body{grid-template-columns:minmax(0,1fr)}
+  .b-part{border-right:0;border-bottom:1px solid var(--line)}
+  .trouble .ans{grid-template-columns:minmax(0,1fr)}
+  table.sc td:first-child{width:auto;white-space:normal}
+  table.sc tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}
+  table.sc td{border:0;padding:2px 0}
+  .acc thead{display:none}
+  .acc tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .acc td{display:block;border:0;padding:3px 0}
+  .memo-lines div{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+  .js .rv,.js .tree li.grow{transform:none!important;transition:opacity 300ms linear!important}
+  .flow-fill,.target,.node,.bar i{transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* print / PDF */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  :root{--fs-hero:40px;--fs-h2:28px;--fs-body:11.5pt}
+  body{font-size:11.5pt;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.no-print,.toast,.lab,.tester,.typing,.kb-hint,.progress,.reset{display:none!important}
+  .print-only{display:block}
+  .wrap{width:100%}
+  section{padding-top:34px;break-before:auto}
+  section.hero{padding-top:0}
+  #mouse,#shortcut,#trouble,#plan,#sheet{break-before:page;padding-top:0}
+  .memo{break-inside:avoid}
+  .head{break-after:avoid}
+  .split{grid-template-columns:minmax(0,1fr)!important}
+  .pad-figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pad-fig{padding:12px}
+  .tips li{grid-template-columns:130px minmax(0,1fr);padding:8px 0}
+  .tips li{break-inside:avoid}
+  .js .rv,.js .tree li.grow{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important}
+  .head{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:18px}
+  .head p{font-size:11.5pt}
+  .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+  .hero .lead{font-size:13pt;margin-top:14px}
+  .hero-facts{margin-top:28px}
+  .hero-facts b{font-size:22px}
+  .stage{aspect-ratio:5/4}
+  .flow-steps li .node{border-color:var(--line)!important;transform:none!important}
+  .flow-detail{display:none}
+  .print-flow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px;font-size:10pt}
+  .print-flow div{background:#fff;padding:10px}
+  .flow{padding:18px}
+  .kb-wrap{grid-template-columns:minmax(0,1fr)}
+  .kb-scroll{overflow:visible}
+  .kb{min-width:0}
+  .key{height:30px;font-size:8pt}
+  .kb-info{display:none}
+  .print-keys{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;margin-top:14px;font-size:10.5pt}
+  .sc-layout{grid-template-columns:minmax(0,1fr)}
+  .sc-group{break-inside:avoid}
+  .sc-group+.sc-group{margin-top:18px}
+  table.sc td{padding:6px 8px 6px 0}
+  .trouble details{break-inside:avoid}
+  .trouble summary{padding:10px 0;font-size:12.5pt}
+  .trouble summary svg{display:none}
+  .trouble .ans{padding-bottom:12px}
+  .plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .week{break-inside:avoid}
+  .sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet>div+div{padding-left:14px;border-left:1px solid var(--line);border-top:0}
+  .sheet dl{font-size:12pt;gap:9px 10px}
+  .sheet h3{font-size:15pt}
+  #sheet h2{font-size:30px}
+  .split,.files-grid,.memo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .rules{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .b-body{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .acc td{padding:10px 10px 10px 0}
+  .browser,.tree,.flow,.pad-figs,.rules,.memo-lines{break-inside:avoid}
+  .memo{margin-top:24px}
+  footer{margin-top:30px}
+  a{color:var(--ink);text-decoration:none}
+}
+.print-flow,.print-keys{display:none}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.body.classList.add('js')</script>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">컴퓨터 기초 연습장</span>
+    <nav class="nav" aria-label="목차">
+      <a href="#flow">기본 순서</a>
+      <a href="#laptop">노트북</a>
+      <a href="#mouse">마우스 연습</a>
+      <a href="#keyboard">키보드</a>
+      <a href="#shortcut">단축키</a>
+      <a href="#files">파일 정리</a>
+      <a href="#browser">인터넷</a>
+      <a href="#trouble">막힐 때</a>
+      <a href="#plan">실력 체크</a>
+    </nav>
+    <div class="os" role="group" aria-label="운영체제 선택">
+      <button type="button" data-os="win" aria-pressed="true">윈도우</button>
+      <button type="button" data-os="mac" aria-pressed="false">맥</button>
+    </div>
+    <button class="btn" type="button" id="printBtn">PDF 저장</button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="rv">
+        <h1>컴퓨터 활용,<br>처음부터 편해지기</h1>
+        <p class="lead">컴퓨터를 처음 다뤄 보시는 분을 위한 컴퓨터 활용 연습 자료입니다. 거의 안 써 보셨어도 괜찮습니다. 마우스·키보드·단축키·파일 정리·인터넷까지, 꼭 필요한 동작만 골라 직접 눌러 보며 손에 익히도록 만들었습니다.</p>
+        <div class="actions">
+          <a class="btn" href="#mouse">바로 연습 시작</a>
+          <a class="btn ghost" href="#plan">내 실력 체크하기</a>
+        </div>
+      </div>
+      <div class="stage rv" aria-hidden="true">
+        <svg viewBox="0 0 500 400" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="40" width="380" height="250" fill="#fff"/>
+          <rect x="60" y="40" width="380" height="22" fill="#e8e8ed"/>
+          <circle cx="75" cy="51" r="3.5"/><circle cx="88" cy="51" r="3.5"/><circle cx="101" cy="51" r="3.5"/>
+          <path d="M40 300h420l-24 34H64z" fill="#e8e8ed"/>
+          <rect x="210" y="306" width="80" height="20" fill="#fff"/>
+          <g>
+            <path d="M140 160h18l6 7h24v32h-48z" fill="#fff"/>
+            <text x="164" y="218" font-size="11" stroke="none" fill="#1d1d1f" text-anchor="middle" font-family="Pretendard Variable, sans-serif">내 자료</text>
+          </g>
+          <g>
+            <path d="M90 90h18l6 7h24v32h-48z" fill="#fff"/>
+            <text x="114" y="148" font-size="11" stroke="none" fill="#6e6e73" text-anchor="middle" font-family="Pretendard Variable, sans-serif">다운로드</text>
+          </g>
+          <g class="win-open">
+            <rect x="215" y="100" width="200" height="170" fill="#fff"/>
+            <rect x="215" y="100" width="200" height="20" fill="#f5f5f7"/>
+            <text x="225" y="114" font-size="10" stroke="none" fill="#1d1d1f" font-family="Pretendard Variable, sans-serif">내 자료</text>
+            <rect class="file-hl" x="228" y="135" width="174" height="22" fill="#fff" stroke="none"/>
+            <rect x="240" y="236" width="14" height="18"/>
+            <text x="262" y="150" font-size="11" stroke="none" fill="#1d1d1f" font-family="Pretendard Variable, sans-serif">01_문서</text>
+            <path d="M236 140h9l3 3h9v12h-21z"/>
+            <path d="M236 168h9l3 3h9v12h-21z"/>
+            <text x="262" y="179" font-size="11" stroke="none" fill="#1d1d1f" font-family="Pretendard Variable, sans-serif">02_사진</text>
+            <path d="M236 196h9l3 3h9v12h-21z"/>
+            <text x="262" y="207" font-size="11" stroke="none" fill="#1d1d1f" font-family="Pretendard Variable, sans-serif">03_다운로드 정리</text>
+            <text x="262" y="250" font-size="11" stroke="none" fill="#1d1d1f" font-family="Pretendard Variable, sans-serif">메모.txt</text>
+          </g>
+          <circle class="ripple" cx="168" cy="176" r="18" stroke="#0066cc" stroke-width="3"/>
+          <circle class="ripple2" cx="330" cy="250" r="18" stroke="#0066cc" stroke-width="3"/>
+          <g class="cursor">
+            <path d="M0 0v26l7-6 5 11 5-2-5-11h9z" fill="#1d1d1f" stroke="#fff" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-facts rv">
+      <div><b class="num">30개</b><span>꼭 알아야 할 단축키</span></div>
+      <div><b class="num">5가지</b><span>마우스·터치패드 동작</span></div>
+      <div><b class="num">20개</b><span>단계별 실력 체크</span></div>
+      <div><b>PDF</b><span>오른쪽 위 버튼으로 저장·인쇄</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">1 / 기본 순서</span><h2>컴퓨터는 다섯 단계로<br>켜고, 쓰고, 끕니다</h2></div>
+      <p>어떤 일을 하든 컴퓨터 사용은 <b>켜기 → 프로그램 찾기 → 창 다루기 → 저장하기 → 끄기</b>의 반복입니다. 이 다섯 가지만 막힘없이 할 수 있으면 나머지는 그 위에 쌓입니다. 단계를 눌러 보세요.</p>
+    </div>
+    <div class="flow rv">
+      <ol class="flow-steps" id="flowSteps">
+        <div class="flow-track" aria-hidden="true"><div class="flow-fill" id="flowFill"></div></div>
+        <li><button type="button" data-i="0"><span class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v14"/><path d="M15 13a14 14 0 1 0 18 0"/></svg></span><div><span class="tool">켜기</span><span class="out">전원과 로그인</span></div></button></li>
+        <li><button type="button" data-i="1"><span class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/></svg></span><div><span class="tool">찾기</span><span class="out">프로그램 열기</span></div></button></li>
+        <li><button type="button" data-i="2"><span class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="36" height="30"/><path d="M6 16h36M27 12.5h3M33 12.5h3M39 12.5h0"/></svg></span><div><span class="tool">창 다루기</span><span class="out">작게·크게·닫기</span></div></button></li>
+        <li><button type="button" data-i="3"><span class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h26l6 6v26H8z"/><path d="M15 8v10h16V8M14 40V28h20v12"/></svg></span><div><span class="tool">저장하기</span><span class="out">이름과 위치</span></div></button></li>
+        <li><button type="button" data-i="4"><span class="node"><svg viewBox="0 0 48 48" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="22"/><path d="M18 40h12M24 32v8M19 21h10"/></svg></span><div><span class="tool">끄기</span><span class="out">안전하게 종료</span></div></button></li>
+      </ol>
+      <div class="flow-detail no-print" id="flowDetail" aria-live="polite"></div>
+      <div class="print-flow">
+        <div><b>켜기</b><br>전원 버튼 한 번 → 잠금 화면에서 클릭 → 비밀번호(PIN) 입력</div>
+        <div><b>찾기</b><br>시작 버튼(Win 키) → 프로그램 이름 입력 → Enter</div>
+        <div><b>창 다루기</b><br>오른쪽 위 ‒ 작게, □ 크게, × 닫기 / Alt+Tab으로 오가기</div>
+        <div><b>저장하기</b><br>Ctrl+S → 저장 위치 확인 → 알아볼 수 있는 이름 → 저장</div>
+        <div><b>끄기</b><br>작업 저장 → 시작 → 전원 → 시스템 종료</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAPTOP -->
+<section id="laptop">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">2 / 노트북</span><h2>터치패드는 손가락<br>개수로 말합니다</h2></div>
+      <p>노트북 키보드 아래 네모난 판이 터치패드입니다. 마우스 대신 손가락으로 움직이는데, <b>몇 개의 손가락을 대느냐</b>에 따라 하는 일이 달라집니다. 오래 쓰거나 세밀하게 고를 일이 많다면 <b>마우스를 하나 연결해 쓰시는 것</b>을 권합니다.</p>
+    </div>
+    <div class="split">
+      <div class="pad-figs rv">
+        <div class="pad-fig">
+          <svg viewBox="0 0 200 120" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><rect x="20" y="10" width="160" height="100" fill="#fff"/><circle class="f1" cx="100" cy="60" r="11" fill="#0066cc" stroke="none"/></svg>
+          <b>한 손가락 톡</b><span>클릭 (선택하기)</span>
+        </div>
+        <div class="pad-fig">
+          <svg viewBox="0 0 200 120" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><rect x="20" y="10" width="160" height="100" fill="#fff"/><g class="f1"><circle cx="86" cy="60" r="11" fill="#0066cc" stroke="none"/><circle cx="114" cy="60" r="11" fill="#0066cc" stroke="none"/></g></svg>
+          <b>두 손가락 톡</b><span>오른쪽 클릭 (메뉴 열기)</span>
+        </div>
+        <div class="pad-fig">
+          <svg viewBox="0 0 200 120" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><rect x="20" y="10" width="160" height="100" fill="#fff"/><g class="f2"><circle cx="86" cy="60" r="11" fill="#0066cc" stroke="none"/><circle cx="114" cy="60" r="11" fill="#0066cc" stroke="none"/></g><path d="M150 40v40M144 46l6-6 6 6M144 74l6 6 6-6"/></svg>
+          <b>두 손가락 위아래로 쓸기</b><span>스크롤 (화면 내리기·올리기)</span>
+        </div>
+        <div class="pad-fig">
+          <svg viewBox="0 0 200 120" fill="none" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"><rect x="20" y="10" width="160" height="100" fill="#fff"/><circle class="f4" cx="86" cy="60" r="11" fill="#0066cc" stroke="none"/><circle class="f5" cx="114" cy="60" r="11" fill="#0066cc" stroke="none"/></svg>
+          <b>두 손가락 벌리기·오므리기</b><span>확대·축소 (사진, 지도, 타임라인)</span>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 style="margin-bottom:14px">노트북을 편하게 쓰려면</h3>
+        <ul class="tips">
+          <li><b>충전</b><span>배터리 그림이 화면 오른쪽 아래에 있습니다. 20% 아래로 내려가기 전에 충전기를 꽂아 두세요.</span></li>
+          <li><b>마우스</b><span>오래 쓰거나 세밀하게 고를 일이 많다면 마우스를 하나 연결하세요. 가운데 휠이 있는 제품이 편합니다.</span></li>
+          <li><b>밝기·소리</b><span>키보드 맨 윗줄의 해·스피커 그림 키로 조절합니다. 노트북에 따라 <kbd>Fn</kbd>과 같이 눌러야 합니다.</span></li>
+          <li><b>와이파이</b><span>화면 오른쪽 아래 부채꼴 그림을 누르면 연결할 수 있는 와이파이 목록이 나옵니다.</span></li>
+          <li><b>계정 메모</b><span>자주 쓰는 사이트의 아이디·비밀번호를 적어 둔 메모. 아래 ‘계정’ 부분에 적는 칸이 있습니다.</span></li>
+          <li><b>터치패드가 안 될 때</b><span>키보드 맨 윗줄 F키 중 터치패드 그림이 있는 키를 <kbd>Fn</kbd>과 같이 누르면 다시 켜지는 노트북이 많습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOUSE LAB -->
+<section id="mouse">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">3 / 직접 해보기</span><h2>마우스 다섯 가지,<br>여기서 연습하세요</h2></div>
+      <p>왼쪽 회색 판이 연습용 바탕화면입니다. 오른쪽 순서대로 해 보시고, 다섯 개 모두 초록색이 되면 기본 마우스 실력은 갖춘 것입니다. 마우스 대신 터치패드로도 해 보세요.</p>
+    </div>
+    <div class="print-only" style="background:var(--surface);padding:16px 20px">이 연습은 웹 링크에서 직접 해 볼 수 있습니다. 클릭 3번 → 폴더 더블클릭 → 오른쪽 클릭 후 ‘이름 바꾸기’ → 파일을 폴더로 끌어다 놓기 → 작은 창 끝까지 스크롤.</div>
+    <div class="lab rv">
+      <div class="lab-area" id="labArea" aria-label="마우스 연습판">
+        <p class="lab-msg" id="labMsg">파란 동그라미를 클릭해 보세요.</p>
+        <button class="target" id="target" type="button">3</button>
+        <div class="lab-folder" id="folderA" tabindex="0" role="button" aria-label="내 문서 폴더, 더블클릭해서 열기">
+          <svg viewBox="0 0 64 54" fill="#fff" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"><path d="M4 8h20l6 7h30v35H4z"/><path d="M4 20h56"/></svg>
+          <span>내 문서</span>
+        </div>
+        <div class="lab-folder" id="folderB" tabindex="0" aria-label="새 폴더, 오른쪽 클릭해서 이름 바꾸기">
+          <svg viewBox="0 0 64 54" fill="#fff" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"><path d="M4 8h20l6 7h30v35H4z"/><path d="M4 20h56"/></svg>
+          <span id="folderBName">새 폴더</span>
+        </div>
+        <div class="lab-folder" id="folderC" aria-label="사진 폴더 폴더, 파일을 끌어다 놓는 곳">
+          <svg viewBox="0 0 64 54" fill="#fff" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"><path d="M4 8h20l6 7h30v35H4z"/><path d="M4 20h56"/></svg>
+          <span>사진 폴더</span>
+        </div>
+        <div class="chip" id="chip">
+          <svg viewBox="0 0 20 20" fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="4" width="16" height="12"/><path d="M2 13l5-4 4 3 3-2 4 3"/><circle cx="13" cy="7.5" r="1.3"/></svg>
+          여행사진.jpg
+        </div>
+        <div class="opened" id="opened" style="left:16%;top:8%">
+          <div class="bar"><span>내 문서</span><button type="button" id="closeOpened" aria-label="창 닫기">닫기</button></div>
+          <div class="body">폴더가 열렸습니다. 이렇게 더블클릭은 ‘열기’입니다. 닫기를 눌러 창을 닫으세요.</div>
+        </div>
+        <div class="ctx" id="ctx" role="menu">
+          <button type="button" role="menuitem" data-act="open">열기</button>
+          <button type="button" role="menuitem" data-act="copy">복사</button>
+          <hr>
+          <button type="button" role="menuitem" data-act="rename">이름 바꾸기</button>
+          <button type="button" role="menuitem" data-act="delete">삭제</button>
+        </div>
+        <div class="scrollbox" id="scrollbox" tabindex="0" aria-label="스크롤 연습 상자">
+          <p>이 상자 안에서 휠을 굴리거나 두 손가락으로 쓸어내려 보세요.</p>
+          <p style="margin-top:60px">조금만 더…</p>
+          <p style="margin-top:60px">거의 다 왔어요.</p>
+          <p style="margin-top:60px"><b>끝입니다!</b></p>
+        </div>
+      </div>
+      <div class="lab-side">
+        <h3>순서대로 해 보세요</h3>
+        <ol class="missions" id="mouseMissions">
+          <li data-m="click"><span><b>클릭</b> — 움직이는 파란 동그라미를 3번 누르기<small>왼쪽 버튼을 한 번 ‘딸깍’. 선택하거나 버튼을 누를 때 씁니다.</small></span></li>
+          <li data-m="dbl"><span><b>더블클릭</b> — ‘내 문서’ 폴더 열기<small>빠르게 ‘딸깍딸깍’. 폴더나 프로그램을 열 때 씁니다.</small></span></li>
+          <li data-m="right"><span><b>오른쪽 클릭</b> — ‘새 폴더’에서 이름 바꾸기<small>메뉴가 나옵니다. 터치패드는 두 손가락으로 톡.</small></span></li>
+          <li data-m="drag"><span><b>끌어다 놓기</b> — 여행사진.jpg를 사진 폴더 폴더로<small>누른 채로 움직이고, 폴더 위에서 손을 뗍니다. 파일을 옮기거나 이메일에 첨부할 때 그대로 씁니다.</small></span></li>
+          <li data-m="scroll"><span><b>스크롤</b> — 오른쪽 아래 작은 상자를 끝까지 내리기<small>휠을 굴리거나, 터치패드에서 두 손가락으로 쓸어내립니다.</small></span></li>
+        </ol>
+        <button class="btn ghost reset" type="button" id="labReset">처음부터 다시</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEYBOARD -->
+<section id="keyboard">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">4 / 키보드</span><h2>굵게 표시된 키만<br>알면 충분합니다</h2></div>
+      <p>키보드를 직접 눌러 보세요. 아래 그림에서 같은 키가 파랗게 켜지고, 오른쪽에 무슨 키인지 설명이 나옵니다. 그림 속 키를 클릭해도 됩니다. 노트북마다 위치가 조금씩 다를 수 있습니다.</p>
+    </div>
+    <div class="kb-wrap rv">
+      <div>
+        <div class="kb-scroll"><div class="kb" id="kb"></div></div>
+        <p class="kb-hint"><b>한/영</b> 키는 보통 스페이스바 오른쪽(오른쪽 Alt 자리)에 있습니다. 맥은 <b>Caps Lock</b> 키로 한글과 영어를 바꿉니다.</p>
+      </div>
+      <div class="kb-info" id="kbInfo" aria-live="polite">
+        <div class="k">아무 키나 눌러 보세요</div>
+        <p>굵은 테두리의 키가 자주 쓰는 키입니다. 먼저 <b>Enter</b>, <b>Backspace</b>, <b>한/영</b>, <b>Shift</b>, <b>Ctrl</b> 다섯 개부터 눌러 보세요.</p>
+      </div>
+    </div>
+    <div class="print-keys">
+      <div><b>Enter</b> — 줄 바꾸기, 확인</div>
+      <div><b>Backspace</b> — 커서 앞(왼쪽) 글자 지우기</div>
+      <div><b>Delete</b> — 커서 뒤(오른쪽) 글자 지우기, 선택한 파일 휴지통으로</div>
+      <div><b>Space</b> — 띄어쓰기 / 편집 프로그램에서 재생·정지</div>
+      <div><b>한/영</b> — 한글 ↔ 영어 바꾸기</div>
+      <div><b>Shift</b> — 누른 채로 치면 대문자·기호(!, ?, @), 쌍자음(ㄲ, ㅆ)</div>
+      <div><b>Ctrl</b> — 다른 키와 함께 눌러 단축키로 씀</div>
+      <div><b>Esc</b> — 취소, 창 닫기, 전체화면 나가기</div>
+      <div><b>Tab</b> — 다음 입력칸으로 이동</div>
+      <div><b>방향키</b> — 커서 한 칸씩 이동 / 편집 화면에서 한 프레임 이동</div>
+    </div>
+
+    <div class="typing rv" id="typing">
+      <div>
+        <h3>한글·영어 섞어 치기</h3>
+        <p class="muted" style="margin-top:6px">이메일 주소, 사이트 이름처럼 영어와 한글을 섞어 쓸 일이 많습니다. 위 문장을 아래 칸에 그대로 따라 쳐 보세요. 맞으면 초록, 틀리면 빨강으로 바뀝니다.</p>
+        <div class="seg" style="margin-top:18px" id="typeSeg" role="group" aria-label="연습 문장 고르기">
+          <button type="button" aria-pressed="true" data-t="0">문장 1</button>
+          <button type="button" aria-pressed="false" data-t="1">문장 2</button>
+          <button type="button" aria-pressed="false" data-t="2">문장 3</button>
+          <button type="button" aria-pressed="false" data-t="3">문장 4</button>
+        </div>
+      </div>
+      <div>
+        <div class="target-text" id="targetText" aria-label="따라 칠 문장"></div>
+        <label for="typeIn" class="muted" style="font-size:15px;display:block;margin-top:14px">여기에 입력</label>
+        <input class="type-in" id="typeIn" type="text" autocomplete="off" spellcheck="false">
+        <p class="type-state" id="typeState">한/영 키로 바꿔 가며 쳐 보세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHORTCUTS -->
+<section id="shortcut">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">5 / 단축키</span><h2>마우스로 세 번 할 일을<br>손가락 두 개로</h2></div>
+      <p>단축키는 <b>앞의 키를 누른 채로</b> 뒤의 키를 ‘톡’ 누르는 것입니다. 동시에 누르는 게 아닙니다. ‘필수’ 표시만 먼저 외우셔도 일상적인 컴퓨터 사용은 충분합니다. 맥을 쓰시면 맨 위 <b>맥</b> 버튼을 누르세요.</p>
+    </div>
+    <div class="sc-layout">
+      <div>
+        <div class="sc-group rv">
+          <h3>글자와 파일 다루기 — 모든 프로그램 공통</h3>
+          <table class="sc"><tbody>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>C</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>C</kbd></span></td><td>복사</td><td>글, 사진, 파일을 그대로 하나 더 만들 때</td></tr>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>V</kbd></span></td><td>붙여넣기</td><td>복사한 것을 원하는 자리에 넣을 때</td></tr>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Z</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Z</kbd></span></td><td>되돌리기</td><td>잘못 지웠거나 잘못 잘랐을 때. 여러 번 누르면 계속 뒤로</td></tr>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>S</kbd></span></td><td>저장</td><td>작업 중간중간 습관처럼. 프로그램이 멈춰도 작업이 남습니다</td></tr>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>A</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>A</kbd></span></td><td>전체 선택</td><td>글 전체, 폴더 안 파일 전체를 한 번에</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>X</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>X</kbd></span></td><td>잘라내기</td><td>옮기기용. 붙여넣으면 원래 자리에서 사라짐</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Y</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span></td><td>다시 실행</td><td>되돌리기를 너무 많이 했을 때 앞으로</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>F</kbd></span></td><td>찾기</td><td>긴 글이나 웹페이지에서 단어 찾기</td></tr>
+            <tr><td><span class="win-only"><kbd>Shift</kbd><span class="plus">+</span>클릭</span><span class="mac-only"><kbd>Shift</kbd><span class="plus">+</span>클릭</span></td><td>범위 선택</td><td>첫 파일 클릭 후, 마지막 파일을 Shift 누른 채 클릭</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span>클릭</span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span>클릭</span></td><td>골라서 선택</td><td>원하는 파일만 하나씩 추가로 선택</td></tr>
+          </tbody></table>
+        </div>
+        <div class="sc-group rv">
+          <h3>창과 화면 다루기</h3>
+          <table class="sc"><tbody>
+            <tr class="star"><td><span class="win-only"><kbd>Alt</kbd><span class="plus">+</span><kbd>Tab</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Tab</kbd></span></td><td>프로그램 전환</td><td>문서 ↔ 인터넷 창 ↔ 폴더 사이를 오갈 때. Alt를 누른 채 Tab을 여러 번</td></tr>
+            <tr class="star"><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>4</kbd></span></td><td>화면 캡처</td><td>원하는 부분만 사진으로. 화면을 다른 사람에게 보여 줄 때</td></tr>
+            <tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>D</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>F3</kbd></span></td><td>바탕화면 보기</td><td>창이 너무 많을 때 한 번에 내리기. 한 번 더 누르면 원래대로</td></tr>
+            <tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>E</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Space</kbd> → Finder</span></td><td>파일 탐색기 열기</td><td>내 파일·폴더를 보는 창</td></tr>
+            <tr><td><span class="win-only"><kbd>Win</kbd><span class="plus">+</span><kbd>V</kbd></span><span class="mac-only">—</span></td><td>복사 기록 보기</td><td>윈도우: 최근에 복사한 것 여러 개 중 골라 붙여넣기 (처음 한 번 켜기 필요)</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Esc</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Option</kbd><span class="plus">+</span><kbd>Esc</kbd></span></td><td>멈춘 프로그램 끄기</td><td>화면이 꼼짝 안 할 때 (작업 관리자 / 강제 종료)</td></tr>
+          </tbody></table>
+        </div>
+        <div class="sc-group rv">
+          <h3>파일 탐색기에서</h3>
+          <table class="sc"><tbody>
+            <tr class="star"><td><span class="win-only"><kbd>F2</kbd></span><span class="mac-only">선택 후 <kbd>Return</kbd></span></td><td>이름 바꾸기</td><td>파일·폴더를 하나 클릭한 뒤</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>N</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>N</kbd></span></td><td>새 폴더 만들기</td><td>탐색기 창 안에서</td></tr>
+            <tr><td><span class="win-only"><kbd>Delete</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Delete</kbd></span></td><td>휴지통으로</td><td>실수했으면 바로 되돌리기, 또는 휴지통에서 복원</td></tr>
+          </tbody></table>
+        </div>
+        <div class="sc-group rv">
+          <h3>인터넷 창(크롬)에서</h3>
+          <table class="sc"><tbody>
+            <tr class="star"><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></td><td>방금 닫은 탭 살리기</td><td>보던 페이지를 실수로 닫았을 때</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>T</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>T</kbd></span></td><td>새 탭</td><td>지금 화면은 두고 새 사이트 열기</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>W</kbd></span></td><td>탭 닫기</td><td>지금 보는 탭만 닫힘</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>J</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>Option</kbd><span class="plus">+</span><kbd>L</kbd></span></td><td>다운로드 목록</td><td>방금 받은 파일이 어디 갔는지 모를 때</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></span></td><td>화면 확대·축소·원래대로</td><td>글씨가 너무 작거나 클 때</td></tr>
+            <tr><td><span class="win-only"><kbd>F5</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>R</kbd></span></td><td>새로고침</td><td>페이지가 멈춘 것 같을 때</td></tr>
+          </tbody></table>
+        </div>
+        <div class="sc-group rv">
+          <h3>문서·메모장에서 글 쓸 때</h3>
+          <table class="sc"><tbody>
+            <tr class="star"><td><span class="win-only"><kbd>Shift</kbd><span class="plus">+</span><kbd>←</kbd> <kbd>→</kbd></span><span class="mac-only"><kbd>Shift</kbd><span class="plus">+</span><kbd>←</kbd> <kbd>→</kbd></span></td><td>글자 선택</td><td>마우스 없이 한 글자씩 정확히 선택</td></tr>
+            <tr><td><span class="win-only"><kbd>Home</kbd> / <kbd>End</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>←</kbd> / <kbd>→</kbd></span></td><td>줄 처음 / 끝으로</td><td>긴 줄에서 커서를 한 번에 이동</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>B</kbd></span></td><td>굵게</td><td>워드·구글 문서 등에서 글자를 선택한 뒤</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>P</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>P</kbd></span></td><td>인쇄</td><td>문서·인터넷 페이지 모두. PDF로 저장도 여기서</td></tr>
+            <tr><td><span class="win-only"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>N</kbd></span><span class="mac-only"><kbd>⌘</kbd><span class="plus">+</span><kbd>N</kbd></span></td><td>새 문서 / 새 창</td><td>지금 것은 두고 새로 하나 열기</td></tr>
+          </tbody></table>
+          <p class="muted" style="margin-top:12px;font-size:16px">프로그램마다 전용 단축키가 더 있지만, 여기 있는 것은 대부분의 프로그램에서 똑같이 통합니다.</p>
+        </div>
+      </div>
+
+      <aside class="tester rv" aria-label="단축키 연습">
+        <h3>여기서 바로 연습</h3>
+        <p class="muted" style="margin-top:6px;font-size:16px">아래 글상자를 한 번 클릭한 뒤 순서대로 눌러 보세요. 진짜로 복사되고 붙여넣어집니다.</p>
+        <textarea id="scText" aria-label="단축키 연습용 글상자">안녕하세요. 오늘부터 컴퓨터와 조금씩 친해져 보겠습니다.</textarea>
+        <div class="pressed" id="pressed" aria-live="polite"><span class="muted">누른 키가 여기에 보입니다</span></div>
+        <ol class="missions" id="scMissions">
+          <li data-k="a"><span><b>전체 선택</b> — <span class="win-only">Ctrl+A</span><span class="mac-only">⌘+A</span></span></li>
+          <li data-k="c"><span><b>복사</b> — <span class="win-only">Ctrl+C</span><span class="mac-only">⌘+C</span></span></li>
+          <li data-k="v"><span><b>붙여넣기</b> — 오른쪽 방향키(→)로 글 맨 끝에 간 뒤 <span class="win-only">Ctrl+V</span><span class="mac-only">⌘+V</span></span></li>
+          <li data-k="z"><span><b>되돌리기</b> — <span class="win-only">Ctrl+Z</span><span class="mac-only">⌘+Z</span></span></li>
+          <li data-k="s"><span><b>저장</b> — <span class="win-only">Ctrl+S</span><span class="mac-only">⌘+S</span><small>이 칸에서는 저장 창이 뜨지 않게 막아 두었습니다.</small></span></li>
+        </ol>
+        <button class="btn ghost reset" type="button" id="scReset">다시 하기</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FILES -->
+<section id="files">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">6 / 파일 정리</span><h2>폴더 하나 만들면<br>파일이 안 사라집니다</h2></div>
+      <p>컴퓨터를 쓰다 가장 자주 하는 말이 “파일 어디 갔지?”입니다. 인터넷에서 받은 파일은 대부분 <b>다운로드</b> 폴더로 들어갑니다. 바탕화면이나 문서 폴더에 아래처럼 정리용 폴더를 만들어 두고, 받은 파일은 바로 제자리로 옮기는 습관을 들이세요.</p>
+    </div>
+    <div class="files-grid">
+      <div class="tree rv" id="tree">
+        <ul>
+          <li><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>바탕화면</span>
+            <ul>
+              <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#cfe3f8" stroke="#0066cc" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>내 자료</span><span class="d">내가 만든 것, 받은 것 전부 이 안에</span>
+                <ul>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>01_문서</span><span class="d">한글·워드·엑셀·PDF (.hwp .docx .xlsx .pdf)</span></li>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>02_사진</span><span class="d">휴대폰에서 옮긴 사진, 캡처 (.jpg .png)</span></li>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>03_영상</span><span class="d">동영상 파일 (.mp4)</span></li>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>04_서류</span><span class="d">증명서, 신청서 등 중요한 파일</span></li>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>05_받은파일</span><span class="d">다운로드에서 정리해 옮긴 것</span></li>
+                  <li class="grow"><span class="n"><svg viewBox="0 0 20 18" fill="#fff" stroke="#1d1d1f" stroke-width="1.5" stroke-linejoin="round"><path d="M1 2h7l2 2.5h9V17H1z"/></svg>99_보관</span><span class="d">다 쓴 파일. 지우기 아까운 것</span></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <p class="muted" style="margin-top:20px;font-size:16px">이름 앞에 숫자를 붙이면 원하는 순서대로 정렬됩니다. 만드는 법: 바탕화면 빈 곳에서 오른쪽 클릭 → 새로 만들기 → 폴더 → 이름 입력 → Enter.</p>
+      </div>
+      <div class="rv">
+        <h3>파일 이름 끝의 점(.) 뒤가 파일 종류입니다</h3>
+        <p class="muted" style="margin-top:6px">이것을 ‘확장자’라고 합니다. 확장자가 안 보이면 파일 탐색기 위쪽 <b>보기 → 표시 → 파일 확장명</b>을 켜 주세요(윈도우 11 기준).</p>
+        <table class="ext">
+          <thead><tr><th>확장자</th><th>무엇인가요</th><th>여는 프로그램</th></tr></thead>
+          <tbody>
+            <tr><td>.hwp</td><td>한글 문서</td><td>한컴오피스 한글 (관공서·학교 서류)</td></tr>
+            <tr><td>.docx</td><td>워드 문서</td><td>MS 워드, 구글 문서</td></tr>
+            <tr><td>.xlsx</td><td>엑셀 표</td><td>MS 엑셀, 구글 시트</td></tr>
+            <tr><td>.pdf</td><td>PDF 문서</td><td>크롬·엣지에서 바로 열림. 고치기는 어려움</td></tr>
+            <tr><td>.jpg .png</td><td>사진·그림</td><td>사진 앱, 그림판</td></tr>
+            <tr><td>.mp4</td><td>동영상</td><td>미디어 플레이어</td></tr>
+            <tr><td>.txt</td><td>메모장 글</td><td>메모장</td></tr>
+            <tr><td>.zip</td><td>압축 파일</td><td>오른쪽 클릭 → ‘압축 풀기’ 후 사용</td></tr>
+</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rules rv">
+      <div><b>저장할 때 위치를 보기</b><p>저장 창이 뜨면 왼쪽에서 어느 폴더에 저장되는지 먼저 확인하세요. 대부분의 ‘잃어버린 파일’은 위치를 안 본 파일입니다.</p></div>
+      <div><b>이름은 날짜_내용</b><p>‘최종’, ‘진짜최종’ 대신 <span class="num">1203_자기소개_v2</span>처럼. 나중에 찾기 쉽습니다.</p></div>
+      <div><b>USB·클라우드에 백업</b><p>중요한 파일이 생기면 ‘내 자료’ 폴더를 통째로 USB나 구글 드라이브에 가끔 복사해 두세요.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSER -->
+<section id="browser">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">7 / 인터넷 창</span><h2>인터넷은 크롬 창<br>하나로 시작합니다</h2></div>
+      <p>검색, 이메일, 유튜브, 은행·관공서 사이트까지 모두 <b>인터넷 창(브라우저)</b> 안에서 합니다. 윈도우에는 엣지가 기본으로 있고, 크롬을 설치해 써도 됩니다. 아래는 크롬 창의 각 부분입니다.</p>
+    </div>
+    <div class="browser rv" aria-label="크롬 창 구조 그림">
+      <div class="b-tabs"><span class="b-tab on">NAVER</span><span class="b-tab">Gmail</span><span class="b-tab">YouTube</span><span class="b-tab new">＋ 새 탭</span></div>
+      <div class="b-bar">
+        <span class="arrows" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l6 6-6 6"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/></svg></span>
+        <span class="b-url">naver.com</span>
+      </div>
+      <div class="b-body">
+        <div class="b-part"><b>탭</b><p>창 위쪽의 칸 하나하나. 여러 사이트를 한 창에 열어 두고 눌러서 오갑니다. 닫을 땐 탭의 × 표시.</p></div>
+        <div class="b-part"><b>뒤로·앞으로·새로고침</b><p>주소창 왼쪽 화살표. 이전 화면으로 돌아가거나, 멈춘 화면을 다시 불러옵니다.</p></div>
+        <div class="b-part"><b>주소창</b><p>사이트 주소를 정확히 알면 여기에 바로 입력하고 Enter. 검색어를 넣어도 검색됩니다.</p></div>
+        <div class="b-part"><b>다운로드</b><p>파일을 받으면 오른쪽 위에 아래 화살표가 생깁니다. 누르면 방금 받은 파일이 보입니다.</p></div>
+      </div>
+    </div>
+    <div class="memo rv" style="margin-top:40px">
+      <div>
+        <h3>주소는 정확히, 광고는 피해서</h3>
+        <p style="margin-top:10px">검색하면 맨 위에 ‘광고’나 ‘스폰서’라고 적힌 결과가 나올 수 있습니다. 프로그램은 <b>공식 사이트</b>에서만 받으세요. 오른쪽 주소를 주소창에 직접 쳐서 들어가면 가장 안전합니다.</p>
+        <p class="muted" style="margin-top:10px;font-size:16px">프로그램을 설치할 때는 설치 파일이 다운로드 폴더에 생기고, 더블클릭하면 설치가 시작됩니다. 모르는 사이트에서 받은 파일은 열지 마세요.</p>
+      </div>
+      <div class="memo-lines">
+        <div><span><b>네이버</b></span><span>naver.com — 검색, 메일, 지도</span></div>
+        <div><span><b>구글</b></span><span>google.com — 검색, Gmail, 드라이브</span></div>
+        <div><span><b>YouTube</b></span><span>youtube.com — 동영상</span></div>
+        <div><span><b>정부24</b></span><span>gov.kr — 증명서 발급, 민원</span></div>
+        <div><span><b>카카오톡 PC</b></span><span>kakaocorp.com — PC용 카카오톡 설치</span></div>
+        <div><span><b>크롬</b></span><span>google.com/chrome — 인터넷 창 설치</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNTS -->
+<section id="accounts">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">8 / 계정</span><h2>계정은 적어 두고,<br>구글 하나로 묶으세요</h2></div>
+      <p>새 사이트에 가입할 때 <b>‘Google로 계속하기’</b> 버튼을 쓰면 아이디·비밀번호를 새로 만들지 않아도 됩니다. 유튜브·Gmail·구글 드라이브도 구글 계정 하나로 쓰기 때문에, 구글 계정을 먼저 만들어 두면 편합니다.</p>
+    </div>
+    <table class="acc rv">
+      <thead><tr><th>사이트</th><th>로그인 방법</th><th>해 두면 좋은 일</th></tr></thead>
+      <tbody>
+        <tr><td>구글</td><td><span class="tag">휴대폰 번호 필요</span></td><td>gmail 주소와 비밀번호 확인. 새 컴퓨터에서 로그인하면 휴대폰으로 확인 요청이 올 수 있습니다.</td></tr>
+        <tr><td>YouTube</td><td><span class="tag">구글 계정</span></td><td>youtube.com에서 오른쪽 위 ‘로그인’. 구글 계정이 있으면 따로 가입하지 않습니다.</td></tr>
+        <tr><td>네이버</td><td><span class="tag">아이디·비밀번호</span><span class="tag">QR 로그인</span></td><td>메일·카페·블로그를 쓰려면 로그인. 휴대폰 네이버 앱으로 QR을 찍어 로그인할 수도 있습니다.</td></tr>
+        <tr><td>카카오톡 PC</td><td><span class="tag">카카오 계정</span></td><td>PC용 카카오톡 설치 후 로그인. 휴대폰 카카오톡에서 인증을 한 번 더 요구합니다.</td></tr>
+        <tr><td>그 밖의 사이트</td><td><span class="tag">Google로 계속하기</span></td><td>새 사이트 가입 화면에 이 버튼이 있으면 구글 계정으로 바로 가입·로그인할 수 있습니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="muted rv" style="margin-top:16px;font-size:16px">로그인 화면 모양은 사이트 사정에 따라 바뀔 수 있습니다. 화면이 다르면 ‘Google’ 글자가 있는 버튼을 찾으세요.</p>
+    <div class="memo rv">
+      <div>
+        <h3>계정 메모 칸</h3>
+        <p style="margin-top:10px">PDF로 인쇄해서 이 칸에 직접 적어 두세요. 비밀번호는 다른 사람이 볼 수 있는 곳에 두지 마시고, 휴대폰 메모라면 잠금을 걸어 두세요.</p>
+      </div>
+      <div class="memo-lines" aria-label="계정 메모 빈칸">
+        <div><span>구글 이메일</span><span></span></div>
+        <div><span>구글 비밀번호</span><span></span></div>
+        <div><span>네이버</span><span></span></div>
+        <div><span>카카오</span><span></span></div>
+        <div><span>기타</span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TROUBLE -->
+<section id="trouble">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">9 / 막힐 때</span><h2>당황하지 마세요,<br>다 방법이 있습니다</h2></div>
+      <p>컴퓨터를 쓰다 보면 실제로 자주 생기는 상황입니다. 질문을 누르면 해결 방법이 열립니다. 그래도 안 되면 <b>화면 캡처</b>(<span class="win-only">Win+Shift+S</span><span class="mac-only">⌘+Shift+4</span>)를 해서 주변에 물어보세요.</p>
+    </div>
+    <div class="trouble-cols trouble rv">
+      <div>
+        <details><summary>한글을 쳤는데 영어가 나와요 (ㅎㅏㄴ → gks)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>지금 영어 입력 상태입니다. 친 글자를 지우고 <b>한/영</b> 키를 한 번 누른 뒤 다시 치세요.</p><div class="fix">맥은 <b>Caps Lock</b>. 화면 오른쪽 아래(맥은 오른쪽 위)에 ‘가’ 또는 ‘A’로 지금 상태가 보입니다.</div></div></details>
+        <details><summary>대문자만 나와요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p><b>Caps Lock</b>이 켜져 있습니다. 한 번 눌러서 끄세요. 키에 작은 불이 켜져 있으면 켜진 상태입니다.</p><div class="fix">비밀번호가 계속 틀린다면 이것부터 확인하세요.</div></div></details>
+        <details><summary>글자를 치면 뒤 글자가 지워져요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>‘덮어쓰기’ 상태입니다. <b>Insert</b> 키를 한 번 누르면 풀립니다.</p><div class="fix">노트북에는 <b>Fn</b>과 같이 눌러야 하는 경우도 있습니다.</div></div></details>
+        <details><summary>파일을 받았는데 어디 있는지 모르겠어요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>크롬에서 <span class="win-only"><b>Ctrl+J</b></span><span class="mac-only"><b>⌘+Option+L</b></span>을 누르면 다운로드 목록이 나옵니다. 파일 아래 ‘폴더 열기’(맥은 돋보기)를 누르세요.</p><div class="fix">대부분 <b>다운로드</b> 폴더에 있습니다. 찾았으면 바로 ‘내 자료’ 폴더로 옮겨 두세요.</div></div></details>
+        <details><summary>프로그램이 멈췄어요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>큰 프로그램이나 큰 파일은 잠깐 생각하는 시간이 깁니다. 먼저 <b>30초 정도 기다려</b> 보세요.</p><div class="fix">그래도 안 되면 <span class="win-only"><b>Ctrl+Shift+Esc</b> → 멈춘 프로그램 선택 → 작업 끝내기</span><span class="mac-only"><b>⌘+Option+Esc</b> → 강제 종료</span>. 다시 켜면 마지막 저장 지점부터 이어집니다. 그래서 <b>저장</b>을 자주 해야 합니다.</div></div></details>
+      </div>
+      <div>
+        <details><summary>실수로 지웠어요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>바로 <span class="win-only"><b>Ctrl+Z</b></span><span class="mac-only"><b>⌘+Z</b></span>. 글, 편집, 파일 삭제 모두 대부분 되돌아옵니다.</p><div class="fix">파일이라면 바탕화면의 <b>휴지통</b>을 열고, 파일에서 오른쪽 클릭 → 복원.</div></div></details>
+        <details><summary>창이 사라졌어요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>닫힌 게 아니라 뒤로 숨었을 가능성이 큽니다. <span class="win-only"><b>Alt+Tab</b></span><span class="mac-only"><b>⌘+Tab</b></span>으로 찾아보세요.</p><div class="fix">화면 아래 작업 표시줄(맥은 Dock)에서 프로그램 그림을 눌러도 다시 나옵니다.</div></div></details>
+        <details><summary>소리가 안 나요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>오른쪽 아래 스피커 그림에 ×가 있으면 음소거입니다. 눌러서 소리를 올리세요.</p><div class="fix">이어폰·스피커가 제대로 연결되어 있는지, 키보드 윗줄 스피커 그림 키(<b>Fn</b>과 함께)로 음소거가 되지 않았는지 확인하세요.</div></div></details>
+        <details><summary>글씨가 너무 작아요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>인터넷 창에서는 <span class="win-only"><b>Ctrl</b>을 누른 채 마우스 휠을 위로</span><span class="mac-only"><b>⌘+(+)</b></span>. 원래대로는 <span class="win-only">Ctrl+0</span><span class="mac-only">⌘+0</span>.</p><div class="fix">컴퓨터 전체 글씨는 윈도우 ‘설정 → 디스플레이 → 배율’에서 키울 수 있습니다.</div></div></details>
+        <details><summary>저장 공간이 부족하대요<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="ans"><p>윈도우: 파일 탐색기 → 왼쪽 ‘내 PC’ → C 드라이브 막대에 남은 용량이 보입니다. 맥: 왼쪽 위 사과 → 이 Mac에 관하여 → 저장 공간.</p><div class="fix">다운로드 폴더의 오래된 설치 파일, 휴지통 비우기만 해도 꽤 늘어납니다. 지우기 전 꼭 필요한 파일인지 확인하세요.</div></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">10 / 실력 체크</span><h2>스무 개를 해내면<br>혼자서도 충분합니다</h2></div>
+      <p>네 단계, 단계마다 다섯 가지입니다. 막힘없이 해낼 수 있으면 체크하세요. 체크한 내용은 이 컴퓨터의 인터넷 창에 기억됩니다. 인쇄해서 펜으로 체크하셔도 됩니다.</p>
+    </div>
+    <div class="progress rv"><div class="bar"><i id="planBar"></i></div><b class="num" id="planPct">0%</b></div>
+    <div class="plan rv" id="plan">
+      <div class="week"><h3>1단계 · 손에 익히기</h3><p class="goal">켜고 끄기, 마우스, 키보드</p>
+        <label><input type="checkbox" data-id="l10"><span>컴퓨터 켜기 → 끄기(시작 → 전원 → 시스템 종료)</span></label>
+        <label><input type="checkbox" data-id="l11"><span>이 페이지 ‘마우스 다섯 가지’ 모두 초록색 만들기</span></label>
+        <label><input type="checkbox" data-id="l12"><span>시작 버튼에서 검색해 메모장·계산기 열기</span></label>
+        <label><input type="checkbox" data-id="l13"><span>‘한글·영어 섞어 치기’ 문장 4개 모두 성공</span></label>
+        <label><input type="checkbox" data-id="l14"><span>창을 작게(‒)·크게(□)·닫기(×) 해 보기</span></label>
+      </div>
+      <div class="week"><h3>2단계 · 단축키</h3><p class="goal">복사·붙여넣기·되돌리기가 손에서 나오게</p>
+        <label><input type="checkbox" data-id="l20"><span>‘여기서 바로 연습’ 다섯 단계 완료</span></label>
+        <label><input type="checkbox" data-id="l21"><span>인터넷 기사 한 문단 복사해서 메모장에 붙여넣기</span></label>
+        <label><input type="checkbox" data-id="l22"><span>메모장 글을 ‘연습.txt’로 저장(Ctrl+S)</span></label>
+        <label><input type="checkbox" data-id="l23"><span>Alt+Tab으로 메모장 ↔ 인터넷 창 오가기</span></label>
+        <label><input type="checkbox" data-id="l24"><span>화면 캡처(Win+Shift+S) 후 그림판에 붙여넣기</span></label>
+      </div>
+      <div class="week"><h3>3단계 · 파일과 폴더</h3><p class="goal">만들고, 찾고, 옮기기</p>
+        <label><input type="checkbox" data-id="l30"><span>‘내 자료’ 폴더와 하위 폴더 만들기</span></label>
+        <label><input type="checkbox" data-id="l31"><span>파일 확장명 보이게 켜기</span></label>
+        <label><input type="checkbox" data-id="l32"><span>휴대폰 사진 1장을 컴퓨터로 옮기기 (카카오톡 ‘나와의 채팅’ 또는 케이블)</span></label>
+        <label><input type="checkbox" data-id="l33"><span>그 사진을 02_사진 폴더로 끌어다 놓고 이름 바꾸기(F2)</span></label>
+        <label><input type="checkbox" data-id="l34"><span>파일 하나 지웠다가 휴지통에서 복원하기</span></label>
+      </div>
+      <div class="week"><h3>4단계 · 인터넷과 계정</h3><p class="goal">검색, 다운로드, 메일</p>
+        <label><input type="checkbox" data-id="l40"><span>크롬(또는 엣지)에서 탭 3개 열고 오가기</span></label>
+        <label><input type="checkbox" data-id="l41"><span>네이버에서 검색해 원하는 정보 찾기</span></label>
+        <label><input type="checkbox" data-id="l42"><span>파일 하나 다운로드 후 Ctrl+J로 위치 찾기</span></label>
+        <label><input type="checkbox" data-id="l43"><span>사진을 첨부해 내 메일 주소로 이메일 보내기</span></label>
+        <label><input type="checkbox" data-id="l44"><span>계정 메모 칸 채우기</span></label>
+      </div>
+    </div>
+    <button class="btn ghost reset rv" type="button" id="planReset">체크 모두 지우기</button>
+  </div>
+</section>
+
+<!-- SHEET -->
+<section id="sheet">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="idx">한 장 요약</span><h2>컴퓨터 옆에 두고 보세요</h2></div>
+      <p>인쇄하면 이 부분이 마지막 한 장으로 나옵니다. 잘라서 컴퓨터 옆에 붙여 두시면 필요할 때 바로 찾아보실 수 있습니다.</p>
+    </div>
+    <div class="sheet rv">
+      <div><h3>기본</h3><dl>
+        <dt><span class="win-only">Ctrl+C / V</span><span class="mac-only">⌘+C / V</span></dt><dd>복사 / 붙여넣기</dd>
+        <dt><span class="win-only">Ctrl+X</span><span class="mac-only">⌘+X</span></dt><dd>잘라내기</dd>
+        <dt><span class="win-only">Ctrl+Z</span><span class="mac-only">⌘+Z</span></dt><dd>되돌리기</dd>
+        <dt><span class="win-only">Ctrl+Y</span><span class="mac-only">⌘+Shift+Z</span></dt><dd>다시 실행</dd>
+        <dt><span class="win-only">Ctrl+S</span><span class="mac-only">⌘+S</span></dt><dd>저장</dd>
+        <dt><span class="win-only">Ctrl+A</span><span class="mac-only">⌘+A</span></dt><dd>전체 선택</dd>
+        <dt><span class="win-only">Ctrl+F</span><span class="mac-only">⌘+F</span></dt><dd>찾기</dd>
+        <dt>한/영</dt><dd>한글 ↔ 영어<span class="mac-only"> (맥: Caps Lock)</span></dd>
+      </dl></div>
+      <div><h3>창·파일</h3><dl>
+        <dt><span class="win-only">Alt+Tab</span><span class="mac-only">⌘+Tab</span></dt><dd>프로그램 전환</dd>
+        <dt><span class="win-only">Win+Shift+S</span><span class="mac-only">⌘+Shift+4</span></dt><dd>화면 캡처</dd>
+        <dt><span class="win-only">Win+D</span><span class="mac-only">⌘+F3</span></dt><dd>바탕화면 보기</dd>
+        <dt><span class="win-only">Win+E</span><span class="mac-only">Finder</span></dt><dd>파일 탐색기</dd>
+        <dt><span class="win-only">F2</span><span class="mac-only">Return</span></dt><dd>이름 바꾸기</dd>
+        <dt><span class="win-only">Delete</span><span class="mac-only">⌘+Delete</span></dt><dd>휴지통으로</dd>
+        <dt><span class="win-only">Ctrl+Shift+Esc</span><span class="mac-only">⌘+Option+Esc</span></dt><dd>멈춘 프로그램 끄기</dd>
+      </dl></div>
+      <div><h3>인터넷·문서</h3><dl>
+        <dt><span class="win-only">Ctrl+T / W</span><span class="mac-only">⌘+T / W</span></dt><dd>새 탭 / 탭 닫기</dd>
+        <dt><span class="win-only">Ctrl+Shift+T</span><span class="mac-only">⌘+Shift+T</span></dt><dd>닫은 탭 살리기</dd>
+        <dt><span class="win-only">Ctrl+J</span><span class="mac-only">⌘+Option+L</span></dt><dd>다운로드 목록</dd>
+        <dt><span class="win-only">Ctrl + + / − / 0</span><span class="mac-only">⌘ + + / − / 0</span></dt><dd>확대 / 축소 / 원래대로</dd>
+        <dt><span class="win-only">F5</span><span class="mac-only">⌘+R</span></dt><dd>새로고침</dd>
+        <dt><span class="win-only">Ctrl+P</span><span class="mac-only">⌘+P</span></dt><dd>인쇄 · PDF 저장</dd>
+        <dt><span class="win-only">Home / End</span><span class="mac-only">⌘+← / →</span></dt><dd>줄 처음 / 끝</dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>코리아AI아카데미 부산점 · 컴퓨터 활용 기초 연습 자료</span>
+    <span>윈도우 11 기준입니다. 화면과 메뉴 이름은 업데이트에 따라 달라질 수 있습니다.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  const toastEl=$('#toast'); let tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1800)}
+
+  /* OS toggle */
+  const isMacUA=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  function setOS(os){document.body.classList.toggle('mac',os==='mac');$$('.os button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os));store.set('pcb-os',os)}
+  setOS(store.get('pcb-os')||(isMacUA?'mac':'win'));
+  $$('.os button').forEach(b=>b.addEventListener('click',()=>setOS(b.dataset.os)));
+  $('#printBtn').addEventListener('click',()=>{$$('.trouble details').forEach(d=>d.open=true);window.print()});
+  window.addEventListener('beforeprint',()=>$$('.trouble details').forEach(d=>d.open=true));
+
+  /* reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*80)+'ms';el.classList.add('in');io.unobserve(el)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.rv').forEach(el=>io.observe(el));
+  const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#tree li.grow').forEach((li,i)=>li.style.transitionDelay=(200+i*90)+'ms');e.target.classList.add('in');tio.disconnect()}}),{threshold:.3});
+  tio.observe($('#tree'));
+
+  /* flow */
+  const flow=[
+    {t:'켜고 로그인하기',f:'전원 버튼 → 비밀번호(PIN)',d:['노트북은 전원 버튼을 한 번 짧게 누릅니다. 길게 누르면 강제로 꺼지니 주의하세요.','잠금 화면이 나오면 아무 곳이나 클릭하거나 Space를 누릅니다.','비밀번호나 PIN 숫자를 입력하고 Enter.']},
+    {t:'프로그램 찾아 열기',f:'Win 키 → 이름 입력 → Enter',d:['화면 아래 시작 버튼을 누르거나 키보드의 Win 키를 누릅니다.','바로 ‘메모장’, ‘계산기’, ‘크롬’처럼 이름을 칩니다. 검색칸을 따로 누르지 않아도 됩니다.','맨 위에 나온 것을 클릭하거나 Enter. 자주 쓰는 것은 오른쪽 클릭 → 작업 표시줄에 고정.']},
+    {t:'창 다루기',f:'‒ 작게 · □ 크게 · × 닫기',d:['창 오른쪽 위 세 개의 버튼: ‒는 잠깐 내리기, □는 화면 가득, ×는 닫기.','내린 창은 화면 아래 작업 표시줄에서 그림을 누르면 다시 나옵니다.','창 맨 위 막대를 끌면 옮겨지고, 화면 왼쪽·오른쪽 끝으로 끌면 반씩 나눠 볼 수 있습니다.']},
+    {t:'저장하기',f:'Ctrl+S → 위치 확인 → 이름',d:['처음 저장할 때는 저장 창이 뜹니다. 왼쪽에서 ‘어디에’ 저장할지 먼저 고릅니다.','파일 이름은 나중에 알아볼 수 있게: ‘1203_회의메모’처럼 날짜_내용.','한 번 저장한 뒤로는 Ctrl+S만 누르면 같은 자리에 덮어 저장됩니다.']},
+    {t:'안전하게 끄기',f:'시작 → 전원 → 시스템 종료',d:['열려 있는 파일을 먼저 저장하고 프로그램을 닫습니다.','시작 버튼 → 전원 그림 → ‘시스템 종료’.','‘업데이트 후 종료’가 보이면 그것을 누르고, 끝날 때까지 덮개를 닫지 마세요.']}
+  ];
+  const steps=$$('#flowSteps li'), detail=$('#flowDetail'), fill=$('#flowFill');
+  let fi=0, auto=null, userPicked=false;
+  function showFlow(i){fi=i;steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('done',k<i)});fill.style.transform='scaleX('+(i/(flow.length-1))+')';
+    const f=flow[i];detail.innerHTML='<div><h3>'+f.t+'</h3><span class="file">'+f.f+'</span></div><ul>'+f.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+    detail.classList.remove('fd-anim');void detail.offsetWidth;detail.classList.add('fd-anim')}
+  showFlow(0);
+  steps.forEach((s,k)=>s.querySelector('button').addEventListener('click',()=>{userPicked=true;clearInterval(auto);showFlow(k)}));
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!userPicked&&!rm){auto=setInterval(()=>{if(fi>=flow.length-1){clearInterval(auto);return}showFlow(fi+1)},3200);o.disconnect()}}),{threshold:.5}).observe($('.flow'));
+
+  /* mouse lab */
+  const area=$('#labArea'), msg=$('#labMsg');
+  function done(m){const li=$('#mouseMissions li[data-m="'+m+'"]');if(li&&!li.classList.contains('done')){li.classList.add('done');const left=$$('#mouseMissions li:not(.done)').length;toast(left?'잘하셨어요! 남은 연습 '+left+'개':'마우스 연습을 모두 마쳤습니다');}}
+  const target=$('#target'); let clicks=3;
+  const spots=matchMedia('(max-width:720px)').matches?[[72,12],[70,40],[50,22],[74,26]]:[[60,30],[78,12],[66,44],[84,36]];
+  target.addEventListener('click',()=>{if(clicks<=0)return;clicks--;target.textContent=clicks||'';const p=spots[(3-clicks)%spots.length];target.style.left=p[0]+'%';target.style.top=p[1]+'%';
+    if(clicks===0){target.style.opacity='.25';done('click');msg.textContent='이제 ‘내 문서’ 폴더를 더블클릭해 보세요.'}});
+  const fA=$('#folderA'), opened=$('#opened');
+  fA.addEventListener('click',()=>{fA.classList.add('sel')});
+  fA.addEventListener('dblclick',()=>{opened.classList.add('show');done('dbl');msg.textContent='‘새 폴더’에서 오른쪽 클릭해 보세요.'});
+  fA.addEventListener('keydown',e=>{if(e.key==='Enter'){opened.classList.add('show');done('dbl')}});
+  $('#closeOpened').addEventListener('click',()=>{opened.classList.remove('show');fA.classList.remove('sel')});
+  const fB=$('#folderB'), ctx=$('#ctx');
+  function openCtx(x,y){const r=area.getBoundingClientRect();let l=x-r.left,t=y-r.top;l=Math.min(l,r.width-190);t=Math.min(t,r.height-170);ctx.style.left=l+'px';ctx.style.top=t+'px';ctx.classList.add('show');fB.classList.add('sel');ctx.querySelector('button').focus({preventScroll:true})}
+  fB.addEventListener('contextmenu',e=>{e.preventDefault();openCtx(e.clientX,e.clientY)});
+  fB.addEventListener('keydown',e=>{if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){e.preventDefault();const r=fB.getBoundingClientRect();openCtx(r.right,r.top)}});
+  area.addEventListener('contextmenu',e=>{if(!fB.contains(e.target)){e.preventDefault();msg.textContent='오른쪽 클릭은 ‘새 폴더’ 위에서 해 보세요.'}});
+  document.addEventListener('pointerdown',e=>{if(!ctx.contains(e.target))ctx.classList.remove('show')});
+  ctx.addEventListener('click',e=>{const a=e.target.dataset.act;if(!a)return;ctx.classList.remove('show');
+    if(a==='rename'){const nm=$('#folderBName');const inp=document.createElement('input');inp.className='rename-input';inp.value='새 폴더';nm.replaceWith(inp);inp.focus();inp.select();msg.textContent='이름을 입력하고 Enter를 누르세요.';
+      const fin=()=>{const s=document.createElement('span');s.id='folderBName';s.textContent=inp.value.trim()||'새 폴더';inp.replaceWith(s);fB.classList.remove('sel');done('right');msg.textContent='이제 여행사진.jpg를 사진 폴더 폴더로 끌어다 놓으세요.'};
+      inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')fin()});inp.addEventListener('blur',fin,{once:true})}
+    else{msg.textContent='좋아요. 이번에는 메뉴에서 ‘이름 바꾸기’를 골라 보세요.';fB.classList.remove('sel')}});
+  const chip=$('#chip'), fC=$('#folderC'); let drag=null;
+  chip.addEventListener('pointerdown',e=>{e.preventDefault();chip.setPointerCapture(e.pointerId);const r=chip.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};chip.classList.add('dragging')});
+  chip.addEventListener('pointermove',e=>{if(!drag)return;const a=area.getBoundingClientRect();chip.style.left=(e.clientX-a.left-drag.dx)+'px';chip.style.top=(e.clientY-a.top-drag.dy)+'px';
+    const c=fC.getBoundingClientRect();fC.classList.toggle('hover',e.clientX>c.left&&e.clientX<c.right&&e.clientY>c.top&&e.clientY<c.bottom)});
+  chip.addEventListener('pointerup',e=>{if(!drag)return;drag=null;chip.classList.remove('dragging');
+    if(fC.classList.contains('hover')){fC.classList.remove('hover');chip.style.display='none';fC.querySelector('span').textContent='사진 폴더 (1)';done('drag');msg.textContent='마지막! 오른쪽 아래 작은 상자를 끝까지 스크롤하세요.'}
+    else{msg.textContent='폴더가 파랗게 바뀌었을 때 손을 떼 보세요.'}});
+  const sb=$('#scrollbox');
+  sb.addEventListener('scroll',()=>{if(sb.scrollTop+sb.clientHeight>=sb.scrollHeight-4)done('scroll')});
+  $('#labReset').addEventListener('click',()=>{$$('#mouseMissions li').forEach(l=>l.classList.remove('done'));clicks=3;target.textContent='3';target.style.opacity='';target.style.left='';target.style.top='';
+    chip.style.display='';chip.style.left='';chip.style.top='';fC.querySelector('span').textContent='사진 폴더';opened.classList.remove('show');sb.scrollTop=0;msg.textContent='파란 동그라미를 클릭해 보세요.'});
+
+  /* keyboard */
+  const K=(c,l,cls='')=>({c,l,cls});
+  const rows=[
+    [K('Escape','Esc','small imp'),...[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>K('F'+n,'F'+n,'small'+(n===2||n===5?' imp':''))),K('Insert','Ins','small'),K('Delete','Del','small imp')],
+    [K('Backquote','`'),...'1234567890'.split('').map(n=>K('Digit'+n,n)),K('Minus','-'),K('Equal','='),K('Backspace','Backspace','w2 imp')],
+    [K('Tab','Tab','w15 imp'),...'QWERTYUIOP'.split('').map(x=>K('Key'+x,x)),K('BracketLeft','['),K('BracketRight',']'),K('Backslash','\\','w15')],
+    [K('CapsLock','Caps Lock','w175 imp'),...'ASDFGHJKL'.split('').map(x=>K('Key'+x,x)),K('Semicolon',';'),K('Quote',"'"),K('Enter','Enter','w225 imp')],
+    [K('ShiftLeft','Shift','w225 imp'),...'ZXCVBNM'.split('').map(x=>K('Key'+x,x)),K('Comma',','),K('Period','.'),K('Slash','/'),K('ShiftRight','Shift','w275 imp')],
+    [K('ControlLeft','Ctrl','w15 imp'),K('Fn','Fn','imp'),K('MetaLeft','Win','imp'),K('AltLeft','Alt','imp'),K('Lang2','한자'),K('Space','Space','w6 imp'),K('Lang1','한/영','w15 imp'),K('ControlRight','Ctrl','w15'),K('ArrowLeft','←','imp'),K('ArrowUp','↑','imp'),K('ArrowDown','↓','imp'),K('ArrowRight','→','imp')]
+  ];
+  const info={
+    Escape:['Esc','취소·나가기','열린 메뉴나 창을 닫고, 전체화면에서 빠져나옵니다. 뭔가 잘못 눌렀을 때 일단 누르는 키.'],
+    F2:['F2','이름 바꾸기','파일 탐색기에서 파일을 하나 클릭한 뒤 누르면 이름을 바로 고칠 수 있습니다.'],
+    F5:['F5','새로고침','인터넷 페이지가 멈췄거나 이상할 때 다시 불러옵니다.'],
+    Insert:['Insert','덮어쓰기 켜고 끄기','실수로 눌리면 글자를 칠 때 뒤 글자가 지워집니다. 그럴 땐 한 번 더 누르세요.'],
+    Delete:['Delete','뒤(오른쪽) 글자 지우기','커서 오른쪽 글자를 지웁니다. 파일을 선택하고 누르면 휴지통으로 갑니다.'],
+    Backspace:['Backspace','앞(왼쪽) 글자 지우기','가장 많이 쓰는 지우개입니다. 커서 왼쪽 글자를 하나씩 지웁니다.'],
+    Tab:['Tab','다음 칸으로','로그인 화면에서 아이디를 쓰고 Tab을 누르면 비밀번호 칸으로 넘어갑니다. Alt+Tab은 프로그램 전환.'],
+    CapsLock:['Caps Lock','대문자 고정','켜져 있으면 영어가 계속 대문자로 나옵니다. 비밀번호가 틀린다면 이 키부터 확인. 맥에서는 한/영 전환 키입니다.'],
+    Enter:['Enter','확인·줄 바꾸기','글에서는 다음 줄로, 입력 칸에서는 ‘확인’ 버튼과 같습니다.'],
+    ShiftLeft:['Shift','윗글자·대문자','누른 채로 치면 키 위쪽 기호(!, @, ?)나 영어 대문자, 쌍자음(ㄲ, ㅆ)이 나옵니다.'],
+    ShiftRight:['Shift','윗글자·대문자','왼쪽 Shift와 같습니다. 편한 쪽을 쓰세요.'],
+    ControlLeft:['Ctrl','단축키의 시작','혼자서는 아무 일도 안 합니다. 누른 채로 C, V, Z, S 같은 키를 함께 누르면 단축키가 됩니다.'],
+    ControlRight:['Ctrl','단축키의 시작','왼쪽 Ctrl과 같습니다.'],
+    Fn:['Fn','노트북 기능키','노트북에만 있습니다. 누른 채로 맨 윗줄 키를 누르면 소리·밝기·터치패드 켜고 끄기 등이 됩니다. 이 키는 인터넷 창에서 감지되지 않을 수 있습니다.'],
+    MetaLeft:['Win (윈도우 키)','시작 메뉴','한 번 누르면 시작 메뉴가 열립니다. Win+Shift+S는 화면 캡처, Win+D는 바탕화면 보기. 맥은 ⌘ 키가 이 자리에 있습니다.'],
+    AltLeft:['Alt','보조 키','Alt를 누른 채 Tab을 누르면 열린 프로그램 사이를 오갑니다.'],
+    Lang2:['한자','한자 변환','한글을 한자로 바꿀 때 씁니다. 평소에는 쓸 일이 거의 없습니다.'],
+    Space:['Space','띄어쓰기·재생','글에서는 한 칸 띄우기. 유튜브 같은 동영상 화면에서는 재생과 멈춤.'],
+    Lang1:['한/영','한글 ↔ 영어','누를 때마다 한글과 영어 입력이 바뀝니다. 노트북에 따라 오른쪽 Alt 자리에 있습니다.'],
+    ArrowLeft:['방향키 ←','왼쪽으로 한 칸','글에서 커서를 한 칸 옮깁니다. 유튜브에서는 5초 뒤로.'],
+    ArrowRight:['방향키 →','오른쪽으로 한 칸','글에서 커서를 한 칸 옮깁니다. 유튜브에서는 5초 앞으로.'],
+    ArrowUp:['방향키 ↑','위로','윗줄로 이동합니다.'],ArrowDown:['방향키 ↓','아래로','아랫줄로 이동합니다.']
+  };
+  const kb=$('#kb'), kbInfo=$('#kbInfo');
+  rows.forEach(r=>{const row=document.createElement('div');row.className='row';r.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='key '+k.cls;b.textContent=k.l;b.dataset.code=k.c;b.tabIndex=-1;b.addEventListener('click',()=>showKey(k.c,k.l,true));row.appendChild(b)});kb.appendChild(row)});
+  function showKey(code,label,sel){let d=info[code];if(code==='AltRight'||code==='HangulMode')d=info.Lang1;
+    if(!d){if(/^Key|^Digit/.test(code))d=[label,'글자 키','그냥 누르면 글자가 나옵니다. 한/영 상태에 따라 한글 자음·모음 또는 영어 알파벳이 나옵니다.'];else if(/^F\d/.test(code))d=[label,'기능 키','프로그램마다 하는 일이 다릅니다. 노트북은 Fn과 함께 누르면 소리·밝기 조절 키가 되기도 합니다.'];else d=[label,'기호 키','Shift와 함께 누르면 키 위쪽 기호가 나옵니다.']}
+    kbInfo.innerHTML='<div class="k">'+d[0]+'</div><p><b>'+d[1]+'</b></p><p>'+d[2]+'</p>';
+    if(sel){$$('.key.sel').forEach(x=>x.classList.remove('sel'));const el=kb.querySelector('[data-code="'+code+'"]');if(el)el.classList.add('sel')}}
+  const kbSec=$('#keyboard'); let kbVisible=false;
+  new IntersectionObserver(es=>es.forEach(e=>kbVisible=e.isIntersecting),{threshold:.25}).observe(kbSec);
+  document.addEventListener('keydown',e=>{if(!kbVisible)return;const inField=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+    let code=e.code;if(code==='AltRight'||code==='HangulMode'||e.key==='HangulMode')code='Lang1';if(code==='HanjaMode')code='Lang2';
+    const el=kb.querySelector('[data-code="'+code+'"]');if(el){el.classList.add('lit');if(!inField)showKey(code,el.textContent)}});
+  document.addEventListener('keyup',e=>{$$('.key.lit').forEach(x=>x.classList.remove('lit'))});
+  window.addEventListener('blur',()=>$$('.key.lit').forEach(x=>x.classList.remove('lit')));
+
+  /* typing */
+  const texts=['네이버에서 날씨 검색하기','내 이메일은 hong2026@gmail.com','회의 자료 12월 3일 (수) 오후 2시','비밀번호에는 대문자 A와 기호 !가 필요해요'];
+  let ti=0; const tt2=$('#targetText'), tin=$('#typeIn'), ts=$('#typeState');
+  function renderType(){const t=texts[ti],v=tin.value;let h='';for(let i=0;i<t.length;i++){const ch=t[i]===' '?'&nbsp;':t[i];let c='';if(i<v.length){c=v[i]===t[i]?'ok':(i===v.length-1?'':'bad')}else if(i===v.length)c='cur';h+='<span class="'+c+'">'+ch+'</span>'}tt2.innerHTML=h;
+    if(v===t){ts.innerHTML='<b style="color:var(--ok)">정확합니다!</b> 다른 문장도 해 보세요.'}else if(v.length&&/[a-z]{3,}/i.test(v.slice(-3))&&/[가-힣]/.test(t[v.length-1]||'')){ts.textContent='한글 자리에서 영어가 나오고 있어요. 한/영 키를 눌러 보세요.'}else{ts.textContent='한/영 키로 바꿔 가며 쳐 보세요. 대문자는 Shift를 누른 채로.'}}
+  tin.addEventListener('input',renderType);
+  $$('#typeSeg button').forEach(b=>b.addEventListener('click',()=>{ti=+b.dataset.t;$$('#typeSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));tin.value='';renderType();tin.focus()}));
+  renderType();
+
+  /* shortcut tester */
+  const ta=$('#scText'), pr=$('#pressed'); const orig=ta.value;
+  const isMac=()=>document.body.classList.contains('mac');
+  function kb2(k){return '<kbd>'+k+'</kbd>'}
+  ta.addEventListener('keydown',e=>{const mod=e.ctrlKey||e.metaKey;const parts=[];if(e.ctrlKey)parts.push('Ctrl');if(e.metaKey)parts.push('⌘');if(e.altKey)parts.push(isMac()?'Option':'Alt');if(e.shiftKey)parts.push('Shift');
+    const k=e.key.length===1?e.key.toUpperCase():e.key;if(!['Control','Meta','Alt','Shift'].includes(e.key))parts.push(k==='ARROWRIGHT'?'→':k);
+    pr.innerHTML=parts.map(kb2).join('<span class="plus">+</span>');
+    if(!mod)return;const key=e.key.toLowerCase();
+    if(key==='s'){e.preventDefault();toast('저장했습니다 (연습)')}
+    const li=$('#scMissions li[data-k="'+key+'"]');if(li&&!e.shiftKey){const prev=li.previousElementSibling;if(!prev||prev.classList.contains('done')){if(!li.classList.contains('done')){li.classList.add('done');if(!li.nextElementSibling)toast('단축키 다섯 개 완료!')}}else{toast('위에서부터 순서대로 해 보세요')}}});
+  $('#scReset').addEventListener('click',()=>{$$('#scMissions li').forEach(l=>l.classList.remove('done'));ta.value=orig;pr.innerHTML='<span class="muted">누른 키가 여기에 보입니다</span>'});
+
+  /* plan */
+  const saved=store.get('pcb-plan')||{}; const boxes=$$('#plan input');
+  function upd(){const n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);$('#planBar').style.transform='scaleX('+p/100+')';$('#planPct').textContent=p+'%'}
+  boxes.forEach(b=>{b.checked=!!saved[b.dataset.id];b.addEventListener('change',()=>{saved[b.dataset.id]=b.checked;store.set('pcb-plan',saved);upd()})});upd();
+  $('#planReset').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false;saved[b.dataset.id]=false});store.set('pcb-plan',saved);upd()});
+})();
+</script>
+</body>
+</html>
